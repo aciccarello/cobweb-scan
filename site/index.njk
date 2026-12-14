@@ -14,11 +14,15 @@ title: Home
 <section>
 	<h2>Project Catalog</h2>
 	<p>
-    Currently tracking <strong>{{ projects.length }}</strong> IndieWeb-adjacent projects from the curated catalog.
-	Data is sourced from GitHub and <a href="https://deps.dev/">deps.dev</a> and was updated {{ updatedDate }}.
+	Data is sourced from GitHub and <a href="https://deps.dev/">deps.dev</a> across {{ stats.orgs }} orgs and {{ stats.packages }} packages using a manually curated list of repositories with data last updated {{ updatedDate }}.
     </p>
+	<div class="project-grid">
+		{% for project in projects.slice(0, 4) %}
+			{% include "project-card.njk" %}
+		{% endfor %}
+	</div>
 	<p>
-		<a class="btn btn-primary" href="/projects/">Browse all projects</a>
+		<a class="btn btn-primary" href="/projects/">Browse all {{ projects.length }} projects</a>
 	</p>
 </section>
 
@@ -29,6 +33,12 @@ title: Home
     <code>indieweb-projects.json</code>. Contributions, corrections, and requests to add projects can be
     submitted via the
     <a href="https://github.com/aciccarello/cobweb-scan">project repository</a>.
-	<p>Check out the contribution guides for projects in the catalog to see how you can also contribute to those projects.</p>
-  </p>
+	<p>If you liked this project, consider checking out the contribution guides and "good first issue" links in the catalog to see how you can get involved.</p>
+	<p>
+		Site built using <a href="https://www.11ty.dev/">11ty</a>,
+		<a href="https://github.com/terminalcss/terminal.css">terminal.css</a>,
+		<a href="https://davatron5000.github.io/microlighter/">microlighter</a>,
+		<a href="https://fontawesome.com/">Font Awesome</a> and hosted on <a href="https://xmit.co">xmit.co</a>.
+		Originally created at <a href="https://indieweb.org/2026/SD">IWC SD 2026</a>.
+	</p>
 </section>

@@ -1,0 +1,37 @@
+<article
+  class="terminal-card"
+  data-categories="{{ project.categories | join(',') }}"
+  data-org="{{ project.githubOrg }}"
+  data-language="{{ project.primaryLanguage }}"
+  data-ecosystems="{{ project.packageEcosystems | join(',') }}"
+>
+  <header>
+    <a href="/projects/{{ project.id }}/">{{ project.name }}</a>
+  </header>
+  <div>
+    {% if project.description %}
+      <p>{{ project.description }}</p>
+    {% else %}
+      <p><em>No description</em></p>
+    {% endif %}
+    <p>
+      <strong>Activity:</strong> <i class="fa-solid fa-calendar"></i> {{ project.startDate | formatDateToMonthYear("short") }} &mdash; {{ project.updatedDate | formatDateToMonthYear("short") }}
+    </p>
+    {% if project.categories.length %}
+      <p><strong>Categories:</strong> {{ project.categories | join(", ") }}</p>
+    {% endif %}
+    <p>
+      {% if project.stars is defined %}
+        <i class="fa-solid fa-star"></i> {{ project.stars }}
+      {% endif %}
+      {% if project.primaryLanguage %}
+        <i class="fa-solid fa-globe"></i> {{ project.primaryLanguage }}
+      {% endif %}
+      {% if project.packageEntries.length %}
+        {% for ecosystem, packageNames in project.packages %}
+          {% ecosystemIcon ecosystem %}{% if packageNames.length > 1 %} (x{{ packageNames.length }}){% endif %}
+        {% endfor %}
+      {% endif %}
+    </p>
+  </div>
+</article>

@@ -1,7 +1,7 @@
 /* dark mode */
 @media (prefers-color-scheme: dark) {
-:root {
-	--global-font-size: 15px;
+	:root {
+			--global-font-size: 15px;
 		--global-line-height: 1.4em;
 		--global-space: 10px;
 		--font-stack:
@@ -28,41 +28,42 @@
 
 /* Override terminal styles */
 .terminal {
-h1 {
+	h1 {
 		font-size: 2rem;
 	}
 
-  h2 {
-  	font-size: 1.5rem;
-  }
+		h2 {
+			font-size: 1.5rem;
+		}
 
-  h3 {
-  	font-size: 1.25rem;
-  }
-  h2,
-  h3,
-  h4 {
-  	margin-top: 1.5em;
-  	margin-bottom: 0.5em;
-  }
+		h3 {
+			font-size: 1.25rem;
+		}
 
-  code::before,
-  code::after {
-  	content: "";
-  }
+		h2,
+		h3,
+		h4 {
+			margin-top: 1.5em;
+			margin-bottom: 0.5em;
+		}
 
-  .terminal-card>header a {
-  	color: inherit;
-  	display: block;
-  	margin: -0.5em 0;
-  	padding: 0.5em 0;
-  }
+		code::before,
+		code::after {
+			content: "";
+		}
+
+		.terminal-card>header a {
+			color: inherit;
+			display: block;
+			margin: -0.5em 0;
+			padding: 0.5em 0;
+		}
 }
 
 dt {
-font-weight: bold;
+	font-weight: bold;
 
-::after {
+	::after {
 		content: ":";
 	}
 }
@@ -114,14 +115,16 @@ symbol {
 .fa-2xl {
 	--icon-size: 1.5lh;
 }
+
 .project-grid {
-display: grid;
+	display: grid;
 	grid-template-columns: repeat(auto-fill, minmax(18rem, 1fr));
 	gap: 1rem;
+	padding-block-end: 1rem;
 }
 
 .project-grid .terminal-card {
-display: flex;
+	display: flex;
 	flex-direction: column;
 	overflow-wrap: anywhere;
 }
@@ -133,7 +136,7 @@ display: flex;
 .filter-bar {
 	display: flex;
 	flex-wrap: wrap;
-gap: 1rem 1.5rem;
+	gap: 1rem 1.5rem;
 	margin-bottom: 1.5rem;
 }
 
@@ -149,5 +152,16 @@ gap: 1rem 1.5rem;
 }
 
 .project-grid .terminal-card[hidden] {
-display: none;
+	display: none;
+}
+
+.stats-grid {
+	display: grid;
+	grid-template-columns: repeat(auto-fill, minmax(10rem, 1fr));
+	gap: 1rem;
+	margin: 1.5rem 0;
+}
+
+.stats-grid .terminal-card>div {
+	font-size: 1.5rem;
 }

@@ -1,5 +1,11 @@
 [
   {
+    "name": "indiepass",
+    "description": "A bridge between decentralized social networks",
+    "repo": "https://github.com/IndiePass/indiepass",
+    "categories": ["web-service"]
+  },
+  {
     "description": "Aperture is a Microsub server. Currently in beta.",
     "name": "Aperture",
     "repo": "https://github.com/aaronpk/Aperture",
@@ -127,15 +133,6 @@
     }
   },
   {
-    "name": "mf2tojf2",
-    "repo": "https://github.com/paulrobertlloyd/mf2tojf2",
-    "description": "Convert MF2 to JF2.",
-    "packages": {
-      "npm": ["@paulrobertlloyd/mf2tojf2"]
-    },
-    "categories": ["library", "microformats"]
-  },
-  {
     "name": "microformat-shiv",
     "url": "http://microformat-shiv.com",
     "repo": "https://github.com/glennjones/microformat-shiv",
@@ -144,6 +141,25 @@
       "npm": ["microformat-shiv"]
     },
     "categories": ["library", "microformats"]
+  },
+  {
+    "name": "micropub.js",
+    "description": "A micropub helper library for JavaScript.",
+    "repo": "https://github.com/grantcodes/micropub",
+    "url": "https://grantcodes.github.io/micropub/",
+    "packages": {
+      "npm": ["micropub"]
+    },
+    "categories": ["micropub", "library"]
+  },
+  {
+    "name": "rel-parser",
+    "description": "A simple JavaScript rel scraper function for html and headers",
+    "repo": "https://github.com/grantcodes/rel-parser",
+    "packages": {
+      "npm": ["rel-parser"]
+    },
+    "categories": ["microformats", "library"]
   },
   {
     "description": "Setup a simple new indieweb site on a domain name in mere minutes with this project.",
@@ -375,6 +391,25 @@
     "categories": ["documentation", "micropub"]
   },
   {
+    "name": "mf2tojf2",
+    "repo": "https://github.com/getindiekit/mf2tojf2",
+    "description": "Convert MF2 to JF2.",
+    "packages": {
+      "npm": ["@paulrobertlloyd/mf2tojf2"]
+    },
+    "categories": ["library", "microformats"]
+  },
+  {
+    "name": "@remy/webmention",
+    "description": "webmention check service",
+    "repo": "https://github.com/remy/wm",
+    "url": "https://webmention.app/",
+    "packages": {
+      "npm": ["@remy/webmention"]
+    },
+    "categories": ["webmention", "library", "web-service"]
+  },
+  {
     "name": "@rmdes/indiekit-endpoint-activitypub",
     "url": "https://github.com/rmdes/indiekit-endpoint-activitypub#readme",
     "repo": "https://github.com/rmdes/indiekit-endpoint-activitypub",
@@ -566,41 +601,6 @@
     "description": "A bridge between decentralized social networks",
     "repo": "https://github.com/snarfed/bridgy-fed",
     "url": "https://fed.brid.gy",
-    "categories": ["web-service"]
-  },
-  {
-    "name": "rel-parser",
-    "description": "A simple JavaScript rel scraper function for html and headers",
-    "repo": "https://github.com/grantcodes/rel-parser",
-    "packages": {
-      "npm": ["rel-parser"]
-    },
-    "categories": ["microformats", "library"]
-  },
-  {
-    "name": "micropub.js",
-    "description": "A micropub helper library for JavaScript.",
-    "repo": "https://github.com/grantcodes/micropub",
-    "url": "https://grantcodes.github.io/micropub/",
-    "packages": {
-      "npm": ["micropub"]
-    },
-    "categories": ["micropub", "library"]
-  },
-  {
-    "name": "@remy/webmention",
-    "description": "webmention check service",
-    "repo": "https://github.com/remy/wm",
-    "url": "https://webmention.app/",
-    "packages": {
-      "npm": ["@remy/webmention"]
-    },
-    "categories": ["webmention", "library", "web-service"]
-  },
-  {
-    "name": "indiepass",
-    "description": "A bridge between decentralized social networks",
-    "repo": "https://github.com/IndiePass/indiepass",
     "categories": ["web-service"]
   }
 ]
