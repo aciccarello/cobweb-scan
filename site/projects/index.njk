@@ -1,0 +1,38 @@
+---
+layout: base.njk
+title: Projects
+---
+
+<h1>Projects</h1>
+
+<p>
+  Showing {{ projects.length }} cataloged projects in alphabetical order.
+</p>
+
+<div class="project-grid">
+  {% for project in projects %}
+  <article class="terminal-card">
+    <header>
+      <a href="/projects/{{ project.id }}/">{{ project.name }}</a>
+    </header>
+    <div>
+      {% if project.description %}
+        <p>{{ project.description }}</p>
+      {% else %}
+        <p><em>No description</em></p>
+      {% endif %}
+      {% if project.categories.length %}
+        <p><strong>Categories:</strong> {{ project.categories | join(", ") }}</p>
+      {% endif %}
+      {% if project.packageEntries.length %}
+        <p>
+          <strong>Packages:</strong>
+          {% for entry in project.packageEntries %}
+            {{ entry.ecosystem }}{% if not loop.last %}, {% endif %}
+          {% endfor %}
+        </p>
+      {% endif %}
+    </div>
+  </article>
+  {% endfor %}
+</div>

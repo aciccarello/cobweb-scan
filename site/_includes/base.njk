@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+	<head>
+		<meta charset="utf-8"/>
+		<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+		<title>
+			{% if title %}{{ title }} | IndieWeb Project Scan{% else %}IndieWeb Project Scan{% endif %}
+		</title>
+		<link rel="icon" type="image/svg+xml" href="/favicon.svg"/>
+		<link rel="stylesheet" href="/assets/terminal.min.css"/>
+		<link rel="stylesheet" href="/assets/microlighter/themes/min.css"/>
+		<link rel="stylesheet" href="/assets/common.css"/>
+		<script type="module" src="/assets/microlighter/microlighter.min.js" ></script>
+		<script type="module" src="/assets/common.js" ></script>
+	</head>
+	<body class="terminal" data-syntax-theme="min">
+		<div class="container">
+			<header class="terminal-nav">
+				<div class="terminal-logo">
+					<div class="logo">
+						<a href="/" class="no-style">🍄🕸️ IndieWeb Project Scan</a>
+					</div>
+				</div>
+				<nav class="terminal-menu" aria-label="Main navigation">
+					<ul>
+						<li>
+							<a
+                class="menu-item{% if page.url == '/' %} active{% endif %}"
+                href="/"
+              >Home</a>
+						</li>
+						<li>
+							<a
+                class="menu-item{% if page.url and page.url.startsWith('/projects/') %} active{% endif %}"
+                href="/projects/"
+              >Projects</a>
+						</li>
+					</ul>
+				</nav>
+			</header>
+
+			<main>
+				{{ content | safe }}
+			</main>
+
+			<footer>
+				<hr/>
+				<p>
+          Cobweb Scan &mdash; Source-attributed maintenance signals for IndieWeb
+          software.
+          <a href="https://github.com/aciccarello/cobweb-scan">GitHub</a>
+				</p>
+			</footer>
+		</div>
+	</body>
+</html>

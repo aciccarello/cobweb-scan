@@ -1,0 +1,41 @@
+:root {
+	--secondary-color: black;
+}
+
+.terminal {
+	h1 {
+		font-size: 2rem;
+	}
+
+	h2 {
+		font-size: 1.5rem;
+	}
+
+	h3 {
+		font-size: 1.25rem;
+	}
+}
+
+dt {
+	font-weight: bold;
+
+	::after {
+		content: ":";
+	}
+}
+
+.project-grid {
+	display: grid;
+	grid-template-columns: repeat(auto-fill, minmax(18rem, 1fr));
+	gap: 1rem;
+}
+
+.project-grid .terminal-card {
+	display: flex;
+	flex-direction: column;
+	overflow-wrap: anywhere;
+}
+
+.project-grid .terminal-card>div {
+	flex: 1;
+}

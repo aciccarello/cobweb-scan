@@ -1,0 +1,33 @@
+---
+layout: base.njk
+title: Home
+---
+
+<h1>IndieWeb Project Scan</h1>
+
+<p>
+  Explore IndieWeb community software projects and see some collected statistics on development and releases.
+  This site highlights maintenance signals and development activity for these projects.
+  The goal is to provide transparency and insights into the maintenance of IndieWeb-related projects and encourage more active reuse and collaboration.
+</p>
+
+<section>
+	<h2>Project Catalog</h2>
+	<p>
+    Currently tracking <strong>{{ projects.length }}</strong> IndieWeb-adjacent
+    projects from the curated catalog.
+  </p>
+	<p>
+		<a class="btn btn-primary" href="/projects/">Browse all projects</a>
+	</p>
+</section>
+
+<section>
+	<h2>Contributing</h2>
+	<p>
+    Project metadata is maintained in
+    <code>indieweb-projects.json</code>. Contributions and corrections can be
+    submitted via the
+    <a href="https://github.com/aciccarello/cobweb-scan">project repository</a>.
+  </p>
+</section>
