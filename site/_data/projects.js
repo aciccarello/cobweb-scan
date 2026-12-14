@@ -76,7 +76,7 @@ export default async function () {
           pullRequests: project.github?.pullRequests?.totalCount,
           isArchived: project.github?.isArchived,
           startDate: project.github?.createdAt,
-          updatedDate: project.github?.updatedAt,
+          updatedDate: project.github?.pushedAt,
           primaryLanguage: project.github?.primaryLanguage?.name || "",
           languages:
             project.github?.languages?.nodes?.map((lang) => lang.name) ?? [],
