@@ -35,6 +35,14 @@ export default async function () {
           categories: project.categories ?? [],
           packages,
           packageEntries,
+          stars: project.github?.stargazerCount,
+          watchers: project.github?.watchers?.totalCount,
+          issues: project.github?.issues?.totalCount,
+          pullRequests: project.github?.pullRequests?.totalCount,
+          isArchived: project.github?.isArchived,
+          languages:
+            project.github?.languages?.nodes?.map((lang) => lang.name) ?? [],
+          license: project.github?.licenseInfo,
           github: project.github || null,
         };
       })

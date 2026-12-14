@@ -143,6 +143,12 @@ if (githubReposData) {
 let packageFindingsData = undefined;
 if (packageFindingsResponse.status === "fulfilled") {
   packageFindingsData = await packageFindingsResponse.value;
+  packageFindingsData?.responses?.forEach((response) => {
+    const currentProject = projectsByRepo.get(response?.url);
+    if (response?.url && currentProject) {
+      currentProject.packageFindings = response;
+    }
+  });
 } else {
   console.error(
     "Failed to fetch package findings",

@@ -6,12 +6,32 @@ title: Projects
 <h1>Projects</h1>
 
 <p>
-  Showing {{ projects.length }} cataloged projects in alphabetical order.
+  Showing <span id="project-count">{{ projects.length }}</span> of {{ projects.length }} cataloged projects.
 </p>
+
+<div class="category-filters" role="group" aria-label="Filter projects by category">
+  <button
+    type="button"
+    class="btn btn-primary"
+    data-category=""
+    aria-pressed="true"
+  >All</button>
+  {% for category in categories %}
+  <button
+    type="button"
+    class="btn btn-ghost"
+    data-category="{{ category }}"
+    aria-pressed="false"
+  >{{ category }}</button>
+  {% endfor %}
+</div>
 
 <div class="project-grid">
   {% for project in projects %}
-  <article class="terminal-card">
+  <article
+    class="terminal-card"
+    data-categories="{{ project.categories | join(',') }}"
+  >
     <header>
       <a href="/projects/{{ project.id }}/">{{ project.name }}</a>
     </header>
@@ -32,6 +52,14 @@ title: Projects
           {% endfor %}
         </p>
       {% endif %}
+	  <p>
+		{% if project.stars is defined %}
+		  ⭐️ {{ project.stars }}
+		{% endif %}
+		{% if project.languages.length > 0 %}
+		  ️🌐 {{ project.languages[0] }}
+		{% endif %}
+	  </p>
     </div>
   </article>
   {% endfor %}

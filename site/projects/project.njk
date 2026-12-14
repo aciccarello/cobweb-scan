@@ -57,6 +57,15 @@ eleventyComputed:
 				<em>None</em>
 			{% endif %}
 		</dd>
+
+		<dt>Languages</dt>
+		<dd>
+			{% if project.languages.length %}
+				{{ project.languages | join(", ") }}
+			{% else %}
+				<em>None</em>
+			{% endif %}
+		</dd>
 	</dl>
 </section>
 
@@ -75,16 +84,58 @@ eleventyComputed:
 {% endif %}
 
 <section>
-	<h2>Maintenance Signals</h2>
+	<h2>Popularity Signals</h2>
+	{% if project.isArchived %}
 	<div class="terminal-alert">
-    Snapshot signal collection is not yet connected to this page.
+    This project is archived.
   </div>
+	{% endif %}
+	<dl>
+		<dt>Stars</dt>
+		<dd>
+			<code>{{ project.stars }}</code>
+		</dd>
+		<dt>Watchers</dt>
+		<dd>
+			<code>{{ project.watchers }}</code>
+		</dd>
+	</dl>
+</section>
+
+<section>
+	<h2>Maintenance Signals</h2>
+	{% if project.isArchived %}
+	<div class="terminal-alert">
+    This project is archived.
+  </div>
+	{% endif %}
+	<dl>
+		<dt>License</dt>
+		{% if project.license %}
+		<dd>
+			<a href="{{ project.license.url }}">{{ project.license.name }}</a>
+		{% else %}
+			<em>Not listed</em>
+		{% endif %}
+		</dd>
+		<dt>Issues</dt>
+		<dd>
+			<code>{{ project.issues }}</code>
+		</dd>
+		<dt>Pull Requests</dt>
+		<dd>
+			<code>{{ project.pullRequests }}</code>
+		</dd>
+	</dl>
 </section>
 
 <section>
 	<h2>All Data</h2>
 	<p>
-		Development activity signals are not yet connected to this page.
+		All the collected data for this project used to render this page.
 	</p>
-	<pre><code class="language-json">{{ project | dump(2) }}</code></pre>
+	<details>
+		<summary>View Raw Data</summary>
+		<pre><code class="language-json">{{ project | dump(2) }}</code></pre>
+	</details>
 </section>
