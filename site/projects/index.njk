@@ -9,21 +9,46 @@ title: Projects
   Showing <span id="project-count">{{ projects.length }}</span> of {{ projects.length }} cataloged projects.
 </p>
 
-<div class="category-filters" role="group" aria-label="Filter projects by category">
-  <button
-    type="button"
-    class="btn btn-primary"
-    data-category=""
-    aria-pressed="true"
-  >All</button>
-  {% for category in categories %}
-  <button
-    type="button"
-    class="btn btn-ghost"
-    data-category="{{ category }}"
-    aria-pressed="false"
-  >{{ category }}</button>
-  {% endfor %}
+<div class="filter-bar">
+  <div class="filter-control">
+    <label for="category-filter">Category:</label>
+    <select id="category-filter" name="category">
+      <option value="">All categories ({{ projects.length }})</option>
+      {% for item in categories %}
+      <option value="{{ item.category }}">{{ item.category }} ({{ item.count }})</option>
+      {% endfor %}
+    </select>
+  </div>
+
+  <div class="filter-control">
+    <label for="org-filter">GitHub Org:</label>
+    <select id="org-filter" name="org">
+      <option value="">All organizations ({{ projects.length }})</option>
+      {% for item in githubOrgs %}
+      <option value="{{ item.org }}">{{ item.org }} ({{ item.count }})</option>
+      {% endfor %}
+    </select>
+  </div>
+
+  <div class="filter-control">
+    <label for="language-filter">Primary Language:</label>
+    <select id="language-filter" name="language">
+      <option value="">All languages ({{ projects.length }})</option>
+      {% for item in languages %}
+      <option value="{{ item.language }}">{{ item.language }} ({{ item.count }})</option>
+      {% endfor %}
+    </select>
+  </div>
+
+  <div class="filter-control">
+    <label for="ecosystem-filter">Ecosystem:</label>
+    <select id="ecosystem-filter" name="ecosystem">
+      <option value="">All ecosystems ({{ projects.length }})</option>
+      {% for item in ecosystems %}
+      <option value="{{ item.ecosystem }}">{{ item.ecosystem }} ({{ item.count }})</option>
+      {% endfor %}
+    </select>
+  </div>
 </div>
 
 <div class="project-grid">
@@ -31,6 +56,9 @@ title: Projects
   <article
     class="terminal-card"
     data-categories="{{ project.categories | join(',') }}"
+    data-org="{{ project.githubOrg }}"
+    data-language="{{ project.primaryLanguage }}"
+    data-ecosystems="{{ project.packageEcosystems | join(',') }}"
   >
     <header>
       <a href="/projects/{{ project.id }}/">{{ project.name }}</a>
@@ -41,23 +69,23 @@ title: Projects
       {% else %}
         <p><em>No description</em></p>
       {% endif %}
+	  <p>
+		<strong>Activity:</strong> ️<i class="fa-solid fa-calendar"></i> {{ project.startDate | formatDateToMonthYear("short") }} &mdash; {{ project.updatedDate | formatDateToMonthYear("short") }}
+	  </p>
       {% if project.categories.length %}
         <p><strong>Categories:</strong> {{ project.categories | join(", ") }}</p>
       {% endif %}
-      {% if project.packageEntries.length %}
-        <p>
-          <strong>Packages:</strong>
-          {% for entry in project.packageEntries %}
-            {{ entry.ecosystem }}{% if not loop.last %}, {% endif %}
-          {% endfor %}
-        </p>
-      {% endif %}
 	  <p>
 		{% if project.stars is defined %}
-		  ⭐️ {{ project.stars }}
+		  ️<i class="fa-solid fa-star"></i> {{ project.stars }}
 		{% endif %}
-		{% if project.languages.length > 0 %}
-		  ️🌐 {{ project.languages[0] }}
+		{% if project.primaryLanguage %}
+		  ️<i class="fa-solid fa-globe"></i> {{ project.primaryLanguage }}
+		{% endif %}
+		{% if project.packageEntries.length %}
+			{% for ecosystem, packageNames in project.packages %}
+				{% ecosystemIcon ecosystem %}{% if packageNames.length > 1 %} (x{{ packageNames.length }}){% endif %}
+			{% endfor %}
 		{% endif %}
 	  </p>
     </div>

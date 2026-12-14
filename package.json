@@ -25,6 +25,7 @@
     "test": "echo \"Error: no test specified\" && exit 1"
   },
   "dependencies": {
+    "@11ty/font-awesome": "^2.2.0",
     "microlighter": "^2.2.0",
     "octokit": "^5.0.5",
     "terminal.css": "^0.7.5"

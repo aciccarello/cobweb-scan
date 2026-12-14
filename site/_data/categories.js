@@ -7,14 +7,18 @@ export default async function () {
   );
   const projects = JSON.parse(raw);
 
-  const categorySet = new Set();
+  const counts = new Map();
   for (const project of projects) {
     for (const category of project.categories ?? []) {
-      categorySet.add(category);
+      counts.set(category, (counts.get(category) || 0) + 1);
     }
   }
 
-  return [...categorySet].sort((a, b) =>
-    a.localeCompare(b, "en", { sensitivity: "base" }),
-  );
+  return [...counts.entries()]
+    .map(([category, count]) => ({ category, count }))
+    .sort(
+      (a, b) =>
+        b.count - a.count ||
+        a.category.localeCompare(b.category, "en", { sensitivity: "base" }),
+    );
 }

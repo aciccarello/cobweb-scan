@@ -53,9 +53,6 @@ const REPO_FIELDS = `
 		resourcePath
 		url
 	}
-	collaborators {
-		totalCount
-	}
 	contactLinks {
 		about
 		name
@@ -90,6 +87,9 @@ const REPO_FIELDS = `
 			name
 			description
 		}
+	}
+	primaryLanguage {
+		name
 	}
 	languages(first: 25) {
 		nodes {

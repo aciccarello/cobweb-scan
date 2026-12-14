@@ -1,28 +1,68 @@
-const filterContainer = document.querySelector(".category-filters");
+const categorySelect = document.getElementById("category-filter");
+const orgSelect = document.getElementById("org-filter");
+const languageSelect = document.getElementById("language-filter");
+const ecosystemSelect = document.getElementById("ecosystem-filter");
 const projectGrid = document.querySelector(".project-grid");
 
-if (filterContainer && projectGrid) {
-  const buttons = [...filterContainer.querySelectorAll("button[data-category]")];
+if (
+  projectGrid &&
+  (categorySelect || orgSelect || languageSelect || ecosystemSelect)
+) {
   const cards = [...projectGrid.querySelectorAll(".terminal-card")];
   const countEl = document.getElementById("project-count");
 
-  function applyCategoryFilter(category) {
-    const normalized = category || "";
+  function getFiltersFromUrl() {
+    const params = new URLSearchParams(window.location.search);
+    return {
+      category: params.get("category") || "",
+      org: params.get("org") || "",
+      language: params.get("language") || "",
+      ecosystem: params.get("ecosystem") || "",
+    };
+  }
+
+  function applyFilters({
+    category = "",
+    org = "",
+    language = "",
+    ecosystem = "",
+  }) {
     let visibleCount = 0;
 
     for (const card of cards) {
-      const raw = card.dataset.categories || "";
-      const cardCategories = raw ? raw.split(",") : [];
-      const matches = !normalized || cardCategories.includes(normalized);
+      const rawCategories = card.dataset.categories || "";
+      const cardCategories = rawCategories ? rawCategories.split(",") : [];
+      const cardOrg = card.dataset.org || "";
+      const cardLanguage = card.dataset.language || "";
+      const rawEcosystems = card.dataset.ecosystems || "";
+      const cardEcosystems = rawEcosystems ? rawEcosystems.split(",") : [];
+
+      const matchesCategory = !category || cardCategories.includes(category);
+      const matchesOrg = !org || cardOrg === org;
+      const matchesLanguage = !language || cardLanguage === language;
+      const matchesEcosystem =
+        !ecosystem || cardEcosystems.includes(ecosystem);
+      const matches =
+        matchesCategory && matchesOrg && matchesLanguage && matchesEcosystem;
+
       card.hidden = !matches;
       if (matches) visibleCount++;
     }
 
-    for (const button of buttons) {
-      const isActive = (button.dataset.category || "") === normalized;
-      button.setAttribute("aria-pressed", String(isActive));
-      button.classList.toggle("btn-primary", isActive);
-      button.classList.toggle("btn-ghost", !isActive);
+    if (categorySelect) {
+      categorySelect.value = category;
+    }
+
+    if (orgSelect) {
+      orgSelect.value = org;
+    }
+
+    if (languageSelect) {
+      languageSelect.value = language;
+    }
+
+    if (ecosystemSelect) {
+      ecosystemSelect.value = ecosystem;
     }
 
     if (countEl) {
@@ -30,30 +70,33 @@ if (filterContainer && projectGrid) {
     }
   }
 
-  function getCategoryFromUrl() {
-    const params = new URLSearchParams(window.location.search);
-    return params.get("category") || "";
+  function updateUrlParam(key, value) {
+    const url = new URL(window.location.href);
+    if (value) {
+      url.searchParams.set(key, value);
+    } else {
+      url.searchParams.delete(key);
+    }
+    window.history.pushState({}, "", url);
   }
 
-  filterContainer.addEventListener("click", (event) => {
-    const button = event.target.closest("button[data-category]");
-    if (!button) return;
-
-    const category = button.dataset.category || "";
-    const url = new URL(window.location.href);
-    if (category) {
-      url.searchParams.set("category", category);
-    } else {
-      url.searchParams.delete("category");
+  for (const [selectEl, paramName] of [
+    [categorySelect, "category"],
+    [orgSelect, "org"],
+    [languageSelect, "language"],
+    [ecosystemSelect, "ecosystem"],
+  ]) {
+    if (selectEl) {
+      selectEl.addEventListener("change", () => {
+        updateUrlParam(paramName, selectEl.value);
+        applyFilters(getFiltersFromUrl());
+      });
     }
-
-    window.history.pushState({}, "", url);
-    applyCategoryFilter(category);
-  });
+  }
 
   window.addEventListener("popstate", () => {
-    applyCategoryFilter(getCategoryFromUrl());
+    applyFilters(getFiltersFromUrl());
   });
 
-  applyCategoryFilter(getCategoryFromUrl());
+  applyFilters(getFiltersFromUrl());
 }

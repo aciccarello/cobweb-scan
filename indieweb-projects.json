@@ -4,183 +4,100 @@
     "name": "Aperture",
     "repo": "https://github.com/aaronpk/Aperture",
     "url": "https://aperture.p3k.io",
-    "categories": [
-      "web-service",
-      "microsub"
-    ]
+    "categories": ["web-service", "microsub"]
   },
   {
     "description": "Compass is a GPS tracking server that stores data in flat files.",
     "name": "Compass",
     "repo": "https://github.com/aaronpk/Compass",
     "url": "",
-    "categories": [
-      "web-service",
-      "self-hosted"
-    ]
-  },
-  {
-    "description": "This service is being discontinued in favor of indielogin.com and indiekey.id",
-    "name": "IndieAuth.com",
-    "repo": "https://github.com/aaronpk/IndieAuth.com",
-    "url": "https://indieweb.org/indieauth.com",
-    "categories": [
-      "web-service",
-      "indieauth"
-    ]
-  },
-  {
-    "description": "",
-    "name": "IndieKey",
-    "repo": "https://github.com/aaronpk/IndieKey",
-    "url": "",
-    "categories": [
-      "web-service",
-      "indieauth"
-    ]
+    "categories": ["web-service", "self-hosted"]
   },
   {
     "description": "📰 News aggregator for IndieWeb-related posts",
     "name": "IndieNews",
     "repo": "https://github.com/aaronpk/IndieNews",
     "url": "https://news.indieweb.org/",
-    "categories": [
-      "web-service"
-    ]
+    "categories": ["web-service"]
   },
   {
     "description": "an event listing website",
     "name": "Meetable",
     "repo": "https://github.com/aaronpk/Meetable",
     "url": "https://meetable.org",
-    "categories": [
-      "web-service"
-    ]
+    "categories": ["web-service"]
   },
   {
     "description": "Monocle is a reader app that talks to a Microsub server",
     "name": "Monocle",
     "repo": "https://github.com/aaronpk/Monocle",
     "url": "https://monocle.p3k.app",
-    "categories": [
-      "web-service",
-      "micropub"
-    ]
+    "categories": ["web-service", "micropub"]
   },
   {
     "description": "",
     "name": "OwnYourSwarm",
     "repo": "https://github.com/aaronpk/OwnYourSwarm",
     "url": "https://aaronparecki.com/2017/03/19/7/day-89-ownyourswarm",
-    "categories": [
-      "web-service",
-      "micropub"
-    ]
-  },
-  {
-    "description": "🖋 A Micropub client for creating posts",
-    "name": "Quill",
-    "repo": "https://github.com/aaronpk/Quill",
-    "url": "https://quill.p3k.io/",
-    "categories": [
-      "web-service",
-      "micropub"
-    ]
+    "categories": ["web-service", "micropub"]
   },
   {
     "description": "Bridge Slack rooms to IRC channels",
     "name": "Slack-IRC-Gateway",
     "repo": "https://github.com/aaronpk/Slack-IRC-Gateway",
     "url": "",
-    "categories": [
-      "web-service"
-    ]
-  },
-  {
-    "description": "☕️ Teacup is a simple Micropub app for tracking what you eat and drink",
-    "name": "Teacup",
-    "repo": "https://github.com/aaronpk/Teacup",
-    "url": "https://teacup.p3k.io",
-    "categories": [
-      "app",
-      "micropub"
-    ]
+    "categories": ["web-service"]
   },
   {
     "description": "Telegraph is an API for sending Webmentions",
     "name": "Telegraph",
     "repo": "https://github.com/aaronpk/Telegraph",
     "url": "https://telegraph.p3k.io",
-    "categories": [
-      "web-service",
-      "webmention"
-    ]
+    "categories": ["web-service", "webmention"]
   },
   {
     "description": "X-Ray returns structured data from any URL",
     "name": "XRay",
     "repo": "https://github.com/aaronpk/XRay",
     "url": "https://xray.p3k.app",
-    "categories": [
-      "web-service",
-      "microformats"
-    ]
+    "categories": ["web-service", "microformats"]
   },
   {
     "description": "Sign in with your domain name",
     "name": "indielogin.com",
     "repo": "https://github.com/aaronpk/indielogin.com",
     "url": "https://indielogin.com",
-    "categories": [
-      "web-service",
-      "indieauth"
-    ]
+    "categories": ["web-service", "indieauth"]
   },
   {
     "description": "Micropub test suite and debugging utility",
     "name": "micropub.rocks",
     "repo": "https://github.com/aaronpk/micropub.rocks",
     "url": "https://micropub.rocks",
-    "categories": [
-      "documentation",
-      "testing",
-      "micropub"
-    ]
+    "categories": ["documentation", "testing", "micropub"]
   },
   {
     "description": "Easily enable webmentions on any web site",
     "name": "webmention.io",
     "repo": "https://github.com/aaronpk/webmention.io",
     "url": "https://webmention.io/",
-    "categories": [
-      "web-service",
-      "webmention"
-    ]
+    "categories": ["web-service", "webmention"]
   },
   {
     "description": "a webmention validator and test suite",
     "name": "webmention.rocks",
     "repo": "https://github.com/aaronpk/webmention.rocks",
     "url": "https://webmention.rocks",
-    "categories": [
-      "documentation",
-      "testing",
-      "webmention"
-    ]
+    "categories": ["documentation", "testing", "webmention"]
   },
   {
     "description": "Cache webmentions using eleventy-fetch and make them available to use in collections, layouts, pages, etc. in Eleventy.",
     "name": "eleventy-cache-webmentions",
     "repo": "https://github.com/chrisburnell/eleventy-cache-webmentions",
     "url": "https://chrisburnell.com/eleventy-cache-webmentions/",
-    "categories": [
-      "library",
-      "webmention"
-    ],
+    "categories": ["library", "webmention"],
     "packages": {
-      "npm": [
-        "@chrisburnell/eleventy-cache-webmentions"
-      ]
+      "npm": ["@chrisburnell/eleventy-cache-webmentions"]
     }
   },
   {
@@ -188,10 +105,7 @@
     "name": "indiekit",
     "repo": "https://github.com/getindiekit/indiekit",
     "url": "https://getindiekit.com",
-    "categories": [
-      "self-hosted",
-      "micropub"
-    ],
+    "categories": ["self-hosted", "micropub"],
     "packages": {
       "npm": [
         "@indiekit/error",
@@ -213,37 +127,37 @@
     }
   },
   {
+    "name": "mf2tojf2",
+    "repo": "https://github.com/paulrobertlloyd/mf2tojf2",
+    "description": "Convert MF2 to JF2.",
+    "packages": {
+      "npm": ["@paulrobertlloyd/mf2tojf2"]
+    },
+    "categories": ["library", "microformats"]
+  },
+  {
     "name": "microformat-shiv",
     "url": "http://microformat-shiv.com",
     "repo": "https://github.com/glennjones/microformat-shiv",
     "description": "A cross browser JavaScript Microformats 2 parser",
     "packages": {
-      "npm": [
-        "microformat-shiv"
-      ]
+      "npm": ["microformat-shiv"]
     },
-    "categories": [
-      "library",
-      "microformats"
-    ]
+    "categories": ["library", "microformats"]
   },
   {
     "description": "Setup a simple new indieweb site on a domain name in mere minutes with this project.",
     "url": "http://indieweb.github.io/blank-gh-site/",
     "name": "blank-gh-site",
     "repo": "https://github.com/indieweb/blank-gh-site",
-    "categories": [
-      "starter"
-    ]
+    "categories": ["starter"]
   },
   {
     "description": "IndieWeb chat service",
     "url": "https://chat.indieweb.org",
     "name": "chat.indieweb.org",
     "repo": "https://github.com/indieweb/chat.indieweb.org",
-    "categories": [
-      "web-service"
-    ]
+    "categories": ["web-service"]
   },
   {
     "description": "A Ruby gem for discovering a URL's IndieAuth, Micropub, Microsub, and Webmention endpoints.",
@@ -251,23 +165,16 @@
     "name": "indieweb-endpoints-ruby",
     "repo": "https://github.com/indieweb/indieweb-endpoints-ruby",
     "packages": {
-      "ruby": [
-        "indieweb-endpoints"
-      ]
+      "ruby": ["indieweb-endpoints"]
     },
-    "categories": [
-      "library"
-    ]
+    "categories": ["library"]
   },
   {
     "description": "Tools to help you get the best out of your indieweb site",
     "url": "http://indiewebify.me",
     "name": "indiewebify.me",
     "repo": "https://github.com/indieweb/indiewebify-me",
-    "categories": [
-      "web-service",
-      "microformats"
-    ]
+    "categories": ["web-service", "microformats"]
   },
   {
     "description": "Client library for sending webmention and pingback notifications",
@@ -275,14 +182,9 @@
     "name": "mention-client-php",
     "repo": "https://github.com/indieweb/mention-client-php",
     "packages": {
-      "php": [
-        "indieweb/mention-client "
-      ]
+      "php": ["indieweb/mention-client "]
     },
-    "categories": [
-      "library",
-      "webmention"
-    ]
+    "categories": ["library", "webmention"]
   },
   {
     "description": "Helper for parsing and presenting comments from external sites",
@@ -290,20 +192,18 @@
     "name": "php-comments",
     "repo": "https://github.com/indieweb/php-comments",
     "packages": {
-      "php": [
-        "indieweb/comments"
-      ]
+      "php": ["indieweb/comments"]
     },
-    "categories": [
-      "library",
-      "microformats"
-    ]
+    "categories": ["library", "microformats"]
   },
   {
     "description": "A set of PHP functions for discovering, consuming and verifying the rel-me microformat.",
-    "url": "",
     "name": "rel-me",
-    "repo": "https://github.com/indieweb/rel-me"
+    "repo": "https://github.com/indieweb/rel-me",
+    "packages": {
+      "php": ["indieweb/rel-me"]
+    },
+    "categories": ["library", "microformats"]
   },
   {
     "description": "Given a parsed mf2 document, return the representative h-card for the page",
@@ -311,23 +211,16 @@
     "name": "representative-h-card-php",
     "repo": "https://github.com/indieweb/representative-h-card-php",
     "packages": {
-      "php": [
-        "indieweb/representative-h-card"
-      ]
+      "php": ["indieweb/representative-h-card"]
     },
-    "categories": [
-      "library",
-      "microformats"
-    ]
+    "categories": ["library", "microformats"]
   },
   {
     "description": "Weekly newsletter of IndieWebCamp activity",
     "url": "https://indieweb.org/this-week",
     "name": "this-week",
     "repo": "https://github.com/indieweb/this-week",
-    "categories": [
-      "web-service"
-    ]
+    "categories": ["web-service"]
   },
   {
     "description": "A Ruby gem for sending and verifying Webmention notifications.",
@@ -335,14 +228,9 @@
     "name": "webmention-client-ruby",
     "repo": "https://github.com/indieweb/webmention-client-ruby",
     "packages": {
-      "ruby": [
-        "webmention"
-      ]
+      "ruby": ["webmention"]
     },
-    "categories": [
-      "library",
-      "webmention"
-    ]
+    "categories": ["library", "webmention"]
   },
   {
     "description": "IndieAuth for WordPress",
@@ -350,13 +238,9 @@
     "name": "wordpress-indieauth",
     "repo": "https://github.com/indieweb/wordpress-indieauth",
     "packages": {
-      "wordpress": [
-        "indieauth"
-      ]
+      "wordpress": ["indieauth"]
     },
-    "categories": [
-      "indieauth"
-    ]
+    "categories": ["indieauth"]
   },
   {
     "description": "Allows Usage of a remote IndieAuth endpoint on a WordPress site",
@@ -370,9 +254,7 @@
     "name": "wordpress-indieweb",
     "repo": "https://github.com/indieweb/wordpress-indieweb",
     "packages": {
-      "wordpress": [
-        "indieweb"
-      ]
+      "wordpress": ["indieweb"]
     }
   },
   {
@@ -381,9 +263,7 @@
     "name": "wordpress-indieweb-press-this",
     "repo": "https://github.com/indieweb/wordpress-indieweb-press-this",
     "packages": {
-      "wordpress": [
-        "indieweb-press-this"
-      ]
+      "wordpress": ["indieweb-press-this"]
     }
   },
   {
@@ -392,13 +272,9 @@
     "name": "wordpress-mf2-feed",
     "repo": "https://github.com/indieweb/wordpress-mf2-feed",
     "packages": {
-      "wordpress": [
-        "mf2-feed"
-      ]
+      "wordpress": ["mf2-feed"]
     },
-    "categories": [
-      "microformats"
-    ]
+    "categories": ["microformats"]
   },
   {
     "description": "A Micropub Endpoint plugin for WordPress",
@@ -406,13 +282,9 @@
     "name": "wordpress-micropub",
     "repo": "https://github.com/indieweb/wordpress-micropub",
     "packages": {
-      "wordpress": [
-        "micropub"
-      ]
+      "wordpress": ["micropub"]
     },
-    "categories": [
-      "micropub"
-    ]
+    "categories": ["micropub"]
   },
   {
     "description": "A Microsub server reference implementation for WordPress.",
@@ -420,13 +292,9 @@
     "name": "wordpress-microsub",
     "repo": "https://github.com/indieweb/wordpress-microsub",
     "packages": {
-      "wordpress": [
-        "microsub"
-      ]
+      "wordpress": ["microsub"]
     },
-    "categories": [
-      "microsub"
-    ]
+    "categories": ["microsub"]
   },
   {
     "description": "add \"Microformats 2\" classes to your WordPress theme",
@@ -434,22 +302,16 @@
     "name": "wordpress-uf2",
     "repo": "https://github.com/indieweb/wordpress-uf2",
     "packages": {
-      "wordpress": [
-        "wp-uf2"
-      ]
+      "wordpress": ["wp-uf2"]
     },
-    "categories": [
-      "microformats"
-    ]
+    "categories": ["microformats"]
   },
   {
     "description": "H2VX microformats to vCard/iCalendar converter, test dev.h2vx.com for issues",
     "name": "h2vx.com",
     "repo": "https://github.com/microformats/h2vx.com",
     "url": "http://microformats.org/wiki/h2vx",
-    "categories": [
-      "web-service"
-    ]
+    "categories": ["web-service", "microformats"]
   },
   {
     "description": "Microformats2 parser written in Python",
@@ -457,14 +319,9 @@
     "repo": "https://github.com/microformats/mf2py",
     "url": "http://microformats.github.io/mf2py/",
     "packages": {
-      "python": [
-        "mf2py"
-      ]
+      "python": ["mf2py"]
     },
-    "categories": [
-      "library",
-      "microformats"
-    ]
+    "categories": ["library", "microformats"]
   },
   {
     "description": "Microformats parser for node.js",
@@ -472,14 +329,9 @@
     "repo": "https://github.com/microformats/microformat-node",
     "url": "http://glennjones.net/tools/microformats/",
     "packages": {
-      "npm": [
-        "microformat-node"
-      ]
+      "npm": ["microformat-node"]
     },
-    "categories": [
-      "library",
-      "microformats"
-    ]
+    "categories": ["library", "microformats"]
   },
   {
     "description": "A JavaScript microformats parser for the browser and node.js",
@@ -487,14 +339,9 @@
     "repo": "https://github.com/microformats/microformats-parser",
     "url": "https://microformats.github.io/microformats-parser/",
     "packages": {
-      "npm": [
-        "microformats-parser"
-      ]
+      "npm": ["microformats-parser"]
     },
-    "categories": [
-      "library",
-      "microformats"
-    ]
+    "categories": ["library", "microformats"]
   },
   {
     "description": "php-mf2 is a pure, generic microformats-2 parser for PHP. It makes HTML as easy to consume as JSON.",
@@ -502,40 +349,30 @@
     "repo": "https://github.com/microformats/php-mf2",
     "url": "",
     "packages": {
-      "php": [
-        "mf2/mf2"
-      ]
+      "php": ["mf2/mf2"]
     },
-    "categories": [
-      "library",
-      "microformats"
-    ]
+    "categories": ["library", "microformats"]
   },
   {
     "description": "Microformats test suite",
     "name": "microformats/tests",
     "repo": "https://github.com/microformats/tests",
-    "url": "http://microformats.org/wiki/microformats2"
+    "url": "http://microformats.org/wiki/microformats2",
+    "categories": ["microformats"]
   },
   {
     "description": "A Micropub browser extension",
     "name": "omnibear",
     "repo": "https://github.com/omnibear/omnibear",
     "url": "https://omnibear.com",
-    "categories": [
-      "app",
-      "micropub"
-    ]
+    "categories": ["app", "micropub"]
   },
   {
     "description": "Public website for Omnibear",
     "name": "omnibear-site",
     "repo": "https://github.com/omnibear/omnibear-site",
     "url": "https://omnibear.com",
-    "categories": [
-      "documentation",
-      "micropub"
-    ]
+    "categories": ["documentation", "micropub"]
   },
   {
     "name": "@rmdes/indiekit-endpoint-activitypub",
@@ -543,9 +380,7 @@
     "repo": "https://github.com/rmdes/indiekit-endpoint-activitypub",
     "description": "ActivityPub federation endpoint for Indiekit via Fedify. Adds full fediverse support: actor, inbox, outbox, followers, following, syndication, and Mastodon migration.",
     "packages": {
-      "npm": [
-        "@rmdes/indiekit-endpoint-activitypub"
-      ]
+      "npm": ["@rmdes/indiekit-endpoint-activitypub"]
     }
   },
   {
@@ -554,9 +389,7 @@
     "repo": "https://github.com/rmdes/indiekit-endpoint-blogroll",
     "description": "Blogroll endpoint for Indiekit. Aggregates blog feeds from OPML, JSON feeds, or manual entry.",
     "packages": {
-      "npm": [
-        "@rmdes/indiekit-endpoint-blogroll"
-      ]
+      "npm": ["@rmdes/indiekit-endpoint-blogroll"]
     }
   },
   {
@@ -565,9 +398,7 @@
     "repo": "https://github.com/rmdes/indiekit-endpoint-comments",
     "description": "Comment endpoint for Indiekit. Allows visitors to authenticate via IndieAuth/RelMeAuth and post comments on blog posts.",
     "packages": {
-      "npm": [
-        "@rmdes/indiekit-endpoint-comments"
-      ]
+      "npm": ["@rmdes/indiekit-endpoint-comments"]
     }
   },
   {
@@ -576,9 +407,7 @@
     "repo": "https://github.com/rmdes/indiekit-endpoint-cv",
     "description": "CV/Resume editor endpoint for Indiekit. Manage work experience, projects, skills, education, and interests from the admin UI.",
     "packages": {
-      "npm": [
-        "@rmdes/indiekit-endpoint-cv"
-      ]
+      "npm": ["@rmdes/indiekit-endpoint-cv"]
     }
   },
   {
@@ -587,9 +416,7 @@
     "repo": "https://github.com/rmdes/indiekit-endpoint-donation",
     "description": "Stripe-backed donation endpoint for Indiekit. Treats Stripe Products as campaigns, PaymentIntents/Checkout Sessions as donations, exposes admin UI + public stats API + rebuild trigger.",
     "packages": {
-      "npm": [
-        "@rmdes/indiekit-endpoint-donation"
-      ]
+      "npm": ["@rmdes/indiekit-endpoint-donation"]
     }
   },
   {
@@ -598,9 +425,7 @@
     "repo": "https://github.com/rmdes/indiekit-endpoint-funkwhale",
     "description": "Funkwhale listening activity endpoint for Indiekit. Display listening history, favorites, and statistics.",
     "packages": {
-      "npm": [
-        "@rmdes/indiekit-endpoint-funkwhale"
-      ]
+      "npm": ["@rmdes/indiekit-endpoint-funkwhale"]
     }
   },
   {
@@ -609,9 +434,7 @@
     "repo": "https://github.com/rmdes/indiekit-endpoint-github",
     "description": "GitHub activity endpoint for Indiekit. Display commits, stars, contributions, and featured repositories.",
     "packages": {
-      "npm": [
-        "@rmdes/indiekit-endpoint-github"
-      ]
+      "npm": ["@rmdes/indiekit-endpoint-github"]
     }
   },
   {
@@ -620,9 +443,7 @@
     "repo": "https://github.com/rmdes/indiekit-endpoint-homepage",
     "description": "Homepage builder endpoint for Indiekit. Configure layout, sections, and sidebar widgets from the admin UI.",
     "packages": {
-      "npm": [
-        "@rmdes/indiekit-endpoint-homepage"
-      ]
+      "npm": ["@rmdes/indiekit-endpoint-homepage"]
     }
   },
   {
@@ -631,9 +452,7 @@
     "repo": "https://github.com/rmdes/indiekit-endpoint-lastfm",
     "description": "Last.fm scrobble and listening activity endpoint for Indiekit. Display listening history, loved tracks, and statistics.",
     "packages": {
-      "npm": [
-        "@rmdes/indiekit-endpoint-lastfm"
-      ]
+      "npm": ["@rmdes/indiekit-endpoint-lastfm"]
     }
   },
   {
@@ -642,9 +461,7 @@
     "repo": "https://github.com/rmdes/indiekit-endpoint-microsub",
     "description": "Microsub endpoint for Indiekit. Enables subscribing to feeds and reading content using the Microsub protocol.",
     "packages": {
-      "npm": [
-        "@rmdes/indiekit-endpoint-microsub"
-      ]
+      "npm": ["@rmdes/indiekit-endpoint-microsub"]
     }
   },
   {
@@ -653,9 +470,7 @@
     "repo": "https://github.com/rmdes/indiekit-endpoint-podroll",
     "description": "Podcast roll endpoint for Indiekit. Aggregates podcast episodes from FreshRSS, displays on frontend with OPML sidebar.",
     "packages": {
-      "npm": [
-        "@rmdes/indiekit-endpoint-podroll"
-      ]
+      "npm": ["@rmdes/indiekit-endpoint-podroll"]
     }
   },
   {
@@ -664,9 +479,7 @@
     "repo": "https://github.com/rmdes/indiekit-endpoint-posts",
     "description": "Post management endpoint for Indiekit with syndicate form fix. View posts published by your Micropub endpoint and publish new posts to it.",
     "packages": {
-      "npm": [
-        "@rmdes/indiekit-endpoint-posts"
-      ]
+      "npm": ["@rmdes/indiekit-endpoint-posts"]
     }
   },
   {
@@ -675,9 +488,7 @@
     "repo": "https://github.com/rmdes/indiekit-endpoint-rss",
     "description": "RSS feed reader endpoint for Indiekit. Aggregates multiple feeds, caches in MongoDB, displays on frontend.",
     "packages": {
-      "npm": [
-        "@rmdes/indiekit-endpoint-rss"
-      ]
+      "npm": ["@rmdes/indiekit-endpoint-rss"]
     }
   },
   {
@@ -686,9 +497,7 @@
     "repo": "https://github.com/rmdes/indiekit-endpoint-syndicate",
     "description": "Syndication endpoint for Indiekit. Fork of @indiekit/endpoint-syndicate with batch syndication support and bug fixes.",
     "packages": {
-      "npm": [
-        "@rmdes/indiekit-endpoint-syndicate"
-      ]
+      "npm": ["@rmdes/indiekit-endpoint-syndicate"]
     }
   },
   {
@@ -697,9 +506,7 @@
     "repo": "https://github.com/rmdes/indiekit-endpoint-webmention-io",
     "description": "Webmention moderation endpoint for Indiekit. Syncs webmentions from webmention.io into MongoDB with delete, block, and privacy removal capabilities.",
     "packages": {
-      "npm": [
-        "@rmdes/indiekit-endpoint-webmention-io"
-      ]
+      "npm": ["@rmdes/indiekit-endpoint-webmention-io"]
     }
   },
   {
@@ -708,9 +515,7 @@
     "repo": "https://github.com/rmdes/indiekit-endpoint-webmention-sender",
     "description": "Webmention sender endpoint for Indiekit. Automatically discovers and sends webmentions for published posts.",
     "packages": {
-      "npm": [
-        "@rmdes/indiekit-endpoint-webmention-sender"
-      ]
+      "npm": ["@rmdes/indiekit-endpoint-webmention-sender"]
     }
   },
   {
@@ -719,9 +524,7 @@
     "repo": "https://github.com/rmdes/indiekit-frontend",
     "description": "Frontend components for Indiekit (fork with floating toolbar)",
     "packages": {
-      "npm": [
-        "@rmdes/indiekit-frontend"
-      ]
+      "npm": ["@rmdes/indiekit-frontend"]
     }
   },
   {
@@ -730,9 +533,7 @@
     "repo": "https://github.com/rmdes/indiekit-startup-gate",
     "description": "Defers plugin background tasks until the Indiekit host signals readiness (e.g., after Eleventy build completes).",
     "packages": {
-      "npm": [
-        "@rmdes/indiekit-startup-gate"
-      ]
+      "npm": ["@rmdes/indiekit-startup-gate"]
     }
   },
   {
@@ -741,9 +542,7 @@
     "repo": "https://github.com/rmdes/indiekit-syndicator-bluesky",
     "description": "Bluesky syndicator for Indiekit with external like support",
     "packages": {
-      "npm": [
-        "@rmdes/indiekit-syndicator-bluesky"
-      ]
+      "npm": ["@rmdes/indiekit-syndicator-bluesky"]
     }
   },
   {
@@ -752,9 +551,7 @@
     "repo": "https://github.com/rmdes/indiekit-syndicator-mastodon",
     "description": "Mastodon syndicator for Indiekit with external like support",
     "packages": {
-      "npm": [
-        "@rmdes/indiekit-syndicator-mastodon"
-      ]
+      "npm": ["@rmdes/indiekit-syndicator-mastodon"]
     }
   },
   {
@@ -762,17 +559,48 @@
     "description": "Connects your web site to social media. Likes, retweets, mentions, cross-posting, and more...",
     "repo": "https://github.com/snarfed/bridgy",
     "url": "https://brid.gy",
-    "categories": [
-      "web-service"
-    ]
+    "categories": ["web-service"]
   },
   {
     "name": "bridgy-fed",
     "description": "A bridge between decentralized social networks",
     "repo": "https://github.com/snarfed/bridgy-fed",
     "url": "https://fed.brid.gy",
-    "categories": [
-      "web-service"
-    ]
+    "categories": ["web-service"]
+  },
+  {
+    "name": "rel-parser",
+    "description": "A simple JavaScript rel scraper function for html and headers",
+    "repo": "https://github.com/grantcodes/rel-parser",
+    "packages": {
+      "npm": ["rel-parser"]
+    },
+    "categories": ["microformats", "library"]
+  },
+  {
+    "name": "micropub.js",
+    "description": "A micropub helper library for JavaScript.",
+    "repo": "https://github.com/grantcodes/micropub",
+    "url": "https://grantcodes.github.io/micropub/",
+    "packages": {
+      "npm": ["micropub"]
+    },
+    "categories": ["micropub", "library"]
+  },
+  {
+    "name": "@remy/webmention",
+    "description": "webmention check service",
+    "repo": "https://github.com/remy/wm",
+    "url": "https://webmention.app/",
+    "packages": {
+      "npm": ["@remy/webmention"]
+    },
+    "categories": ["webmention", "library", "web-service"]
+  },
+  {
+    "name": "indiepass",
+    "description": "A bridge between decentralized social networks",
+    "repo": "https://github.com/IndiePass/indiepass",
+    "categories": ["web-service"]
   }
 ]

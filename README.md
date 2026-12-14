@@ -111,22 +111,22 @@ TBD
 Here are some of the signals I'd like to capture:
 
 - Clear description signals
-    - [ ] Repo description (Github repo or project input file)
-    - [ ] Project URL (Github repo or project input file)
+    - [x] Repo description (Github repo or project input file)
+    - [x] Project URL (Github repo or project input file)
     - [ ] Project README.md
-    - [ ] Software license (Github repo or deps.dev)
-    - [ ] Primary software language (Github repo)
+    - [x] Software license (Github repo or deps.dev)
+    - [x] Primary software language (Github repo)
     - [ ] Funding link (Github repo or package managers)
 - Activity signals
     - [ ] Recent commits
     - [ ] Recent lines changed
     - [ ] Latest release date (Github repo or deps.dev)
-    - [ ] Latest push (Github repo)
+    - [x] Latest push (Github repo)
     - [ ] Number of git tags
     - [ ] Number of forks (Github repo or deps.dev)
 - Project health signals
-    - [ ] Open issues (Github repo)
-    - [ ] Open PRs (Github repo)
+    - [x] Open issues (Github repo)
+    - [x] Open PRs (Github repo)
     - [ ] Number of dependencies (deps.dev for packages, GitHub dependabot requires more access)
 - Security signals
     - [ ] SECURITY.md file
@@ -135,13 +135,13 @@ Here are some of the signals I'd like to capture:
     - [ ] How many package publishers (package managers)
     - [ ] How many repo maintainers (Github repo)
     - [ ] How many git contributors (Github repo but might require more access - getting nulls)
-    - [ ] CONTRIBUTING.md (GitHub repo)
-    - [ ] Good first issue label (Github repo)
+    - [x] CONTRIBUTING.md (GitHub repo)
+    - [x] Good first issue label (Github repo)
     - [ ] Contact link (Github repo)
 - Popularity
     - [ ] How many installs (package managers)
     - [ ] How many reviews (e.g. wordpress)
-    - [ ] How many stars (GitHub repo)
+    - [x] How many stars (GitHub repo)
 - Qualitative signals
     - [ ] Readme clarity
     - [ ] Has unit tests

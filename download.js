@@ -19,8 +19,7 @@ const gitHubProjects = projects
       name,
     };
   })
-  .filter((project) => project !== null)
-  .filter((project) => project.owner !== "aaronpk");
+  .filter((project) => project !== null);
 
 // Get GitHub repository information using GraphQL API
 console.log(
@@ -144,10 +143,19 @@ let packageFindingsData = undefined;
 if (packageFindingsResponse.status === "fulfilled") {
   packageFindingsData = await packageFindingsResponse.value;
   packageFindingsData?.responses?.forEach((response) => {
-    const currentProject = projectsByRepo.get(response?.url);
-    if (response?.url && currentProject) {
-      currentProject.packageFindings = response;
+	const packageKey = `${mapPackageSystem(response.request.packageKey.system)}:${response.request.packageKey.name}`;
+  const currentProject = projectsByPackage.get(packageKey);
+  if (currentProject) {
+    if (!currentProject.packageFindings) {
+      currentProject.packageFindings = {};
     }
+    currentProject.packageFindings[packageKey] = response.findings;
+  } else {
+    console.warn(
+      `No project found for package key: ${packageKey} of request:`,
+      response?.request,
+    );
+  }
   });
 } else {
   console.error(
@@ -177,4 +185,20 @@ await writeFile("./site/_data/combined-data.json", jsonFormat(projects));
  */
 function jsonFormat(data) {
   return JSON.stringify(data, null, 2) || "{}";
+}
+
+/**
+ * Maps a package system to a normalized form
+ * @param {string} system
+ * @returns {string}
+ */
+function mapPackageSystem(system) {
+  switch (system.toLowerCase()) {
+    case "rubygems":
+      return "ruby";
+    case "pypi":
+      return "python";
+    default:
+      return system.toLowerCase();
+  }
 }

@@ -26,11 +26,6 @@ eleventyComputed:
 <section>
 	<h2>Identity &amp; Links</h2>
 	<dl>
-		<dt>Catalog ID</dt>
-		<dd>
-			<code>{{ project.id }}</code>
-		</dd>
-
 		<dt>Homepage</dt>
 		<dd>
 			{% if project.url %}
@@ -52,7 +47,9 @@ eleventyComputed:
 		<dt>Categories</dt>
 		<dd>
 			{% if project.categories.length %}
-				{{ project.categories | join(", ") }}
+				{% for category in project.categories %}
+					<a href="/projects/?category={{ category }}">{{ category }}</a>{% if not loop.last %}, {% endif %}
+				{% endfor %}
 			{% else %}
 				<em>None</em>
 			{% endif %}
@@ -61,7 +58,13 @@ eleventyComputed:
 		<dt>Languages</dt>
 		<dd>
 			{% if project.languages.length %}
-				{{ project.languages | join(", ") }}
+				{% for language in project.languages %}
+					{% if language == project.primaryLanguage %}
+					<a href="/projects/?language={{ language }}">{{ language }}</a>
+					{%- else %}
+					{{ language }}
+					{%- endif %}{% if not loop.last %}, {% endif %}
+				{% endfor %}
 			{% else %}
 				<em>None</em>
 			{% endif %}
@@ -74,9 +77,9 @@ eleventyComputed:
 		<h2>Packages</h2>
 		<ul>
 			{% for entry in project.packageEntries %}
-				<li>
-					<strong>{{ entry.ecosystem }}</strong>:
-      {{ entry.names | join(", ") }}
+				<li class="fa-inline-wrapper">
+					{% ecosystemIcon entry.ecosystem %}
+				<a href="{% ecosystemUrl entry.ecosystem, entry.name %}">{{ entry.name }}</a>{% if entry.version %} ({{ entry.version }}){% endif %}
 				</li>
 			{% endfor %}
 		</ul>
@@ -110,14 +113,40 @@ eleventyComputed:
   </div>
 	{% endif %}
 	<dl>
-		<dt>License</dt>
-		{% if project.license %}
+		<dt>Activity</dt>
 		<dd>
+			{{ project.startDate | formatDateToMonthYear }} &mdash; {{ project.updatedDate | formatDateToMonthYear }}
+		</dd>
+		<dt>License</dt>
+		<dd>
+		{% if project.license %}
 			<a href="{{ project.license.url }}">{{ project.license.name }}</a>
 		{% else %}
 			<em>Not listed</em>
 		{% endif %}
 		</dd>
+		<dt>Contributor Guidelines</dt>
+		<dd>
+		{% if project.github.contributingGuidelines %}
+			<a href="{{ project.github.contributingGuidelines.url }}">View Guidelines</a>
+		{% else %}
+			<em>Not listed</em>
+		{% endif %}
+		</dd>
+		{% if project.github.codeOfConduct %}
+		<dt>Code of Conduct</dt>
+		<dd>
+			<a href="{{ project.github.codeOfConduct.url }}">View Code of Conduct</a>
+		</dd>
+		{% endif %}
+		{% if project.github.fundingLinks.length > 0 %}
+		<dt>Funding Sources</dt>
+		<dd>
+			{% for link in project.github.fundingLinks %}
+				<a href="{{ link.url }}">{{ link.platform }}</a>{% if not loop.last %}, {% endif %}
+			{% endfor %}
+		</dd>
+		{% endif %}
 		<dt>Issues</dt>
 		<dd>
 			<code>{{ project.issues }}</code>
@@ -126,16 +155,26 @@ eleventyComputed:
 		<dd>
 			<code>{{ project.pullRequests }}</code>
 		</dd>
+		{% if project.firstIssueLabel %}
+		<dt>Good First Issues</dt>
+		<dd>
+			<a href="{{ project.firstIssueLabel.url }}">View &ldquo;{{ project.firstIssueLabel.name }}&rdquo; issues</a>
+		</dd>
+		{% endif %}
+		<dt>OpenSSF Scorecard</dt>
+		<dd>
+			<a href="https://scorecard.dev/viewer/?uri=github.com/{{ project.github.nameWithOwner }}">
+				<img src="https://api.scorecard.dev/projects/github.com/{{ project.github.nameWithOwner }}/badge" alt="OpenSSF Scorecard">
+			</a>
+			(<a href="https://scorecard.dev/#what-is-openssf-scorecard" target="_blank" rel="noopener noreferrer">learn more</a>)
+		</dd>
 	</dl>
 </section>
 
 <section>
 	<h2>All Data</h2>
-	<p>
-		All the collected data for this project used to render this page.
-	</p>
 	<details>
-		<summary>View Raw Data</summary>
+		<summary>Explore all collected data on this project</summary>
 		<pre><code class="language-json">{{ project | dump(2) }}</code></pre>
 	</details>
 </section>

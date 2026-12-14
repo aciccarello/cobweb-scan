@@ -8,6 +8,31 @@ function slugify(value) {
     .replace(/^-|-$/g, "");
 }
 
+const FIRST_ISSUE_LABEL_PATTERNS = [
+  /^good[- ]first[- ]issue$/i,
+  /^first[- ]timers?([- ]only)?$/i,
+  /^(nice[- ])?starter([- ]issues?)?$/i,
+  /^beginner([- ]friendly)?$/i,
+  /^help([- ]wanted)?$/i,
+  /^easy$/i,
+];
+
+function getFirstIssueLabel(project) {
+  if (!project.repo) return null;
+  const labels = project.github?.labels?.nodes ?? [];
+  for (const pattern of FIRST_ISSUE_LABEL_PATTERNS) {
+    const match = labels.find((label) => pattern.test(label.name));
+    if (match) {
+      const baseRepo = project.repo.replace(/\/$/, "");
+      return {
+        name: match.name,
+        url: `${baseRepo}/issues?q=${encodeURIComponent(`is:issue is:open label:"${match.name}"`)}`,
+      };
+    }
+  }
+  return null;
+}
+
 export default async function () {
   const raw = await readFile(
     new URL("./combined-data.json", import.meta.url),
@@ -19,30 +44,44 @@ export default async function () {
     projects
       .map((project) => {
         const packages = project.packages ?? {};
-        const packageEntries = Object.entries(packages).map(
-          ([ecosystem, names]) => ({
-            ecosystem,
-            names,
-          }),
-        );
+		const findings = project.packageFindings ?? {};
+    const packageEntries = Object.entries(packages).flatMap(
+      ([ecosystem, names]) =>
+        names.map((name) => ({
+          ecosystem,
+          name,
+          version:
+            findings[`${ecosystem}:${name}`]?.defaultVersion?.versionKey
+              ?.version || undefined,
+        })),
+    );
 
         return {
           id: slugify(project.name),
           name: project.name,
           description: project.description || "",
           repo: project.repo || "",
+          githubOrg:
+            (project.repo || "").match(
+              /^https:\/\/github\.com\/([^/]+)\/[^/]+/,
+            )?.[1] || "",
           url: project.url || "",
           categories: project.categories ?? [],
           packages,
           packageEntries,
+          packageEcosystems: Object.keys(packages),
           stars: project.github?.stargazerCount,
           watchers: project.github?.watchers?.totalCount,
           issues: project.github?.issues?.totalCount,
           pullRequests: project.github?.pullRequests?.totalCount,
           isArchived: project.github?.isArchived,
+          startDate: project.github?.createdAt,
+          updatedDate: project.github?.updatedAt,
+          primaryLanguage: project.github?.primaryLanguage?.name || "",
           languages:
             project.github?.languages?.nodes?.map((lang) => lang.name) ?? [],
           license: project.github?.licenseInfo,
+          firstIssueLabel: getFirstIssueLabel(project),
           github: project.github || null,
         };
       })
@@ -56,4 +95,20 @@ export default async function () {
         return a.name.localeCompare(b.name, "en", { sensitivity: "base" });
       })
   );
+}
+
+/**
+ * Maps a package system to a normalized form
+ * @param {string} system
+ * @returns {string}
+ */
+function mapPackageSystem(system) {
+  switch (system.toLowerCase()) {
+    case "rubygems":
+      return "ruby";
+    case "pypi":
+      return "python";
+    default:
+      return system.toLowerCase();
+  }
 }
