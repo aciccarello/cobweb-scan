@@ -1,0 +1,26 @@
+{
+  "name": "cobweb-scan",
+  "version": "1.0.0",
+  "description": "Analysis of IndieWeb adjacent software projects",
+  "keywords": [
+    "IndieWeb"
+  ],
+  "homepage": "https://github.com/aciccarello/cobweb-scan#readme",
+  "bugs": {
+    "url": "https://github.com/aciccarello/cobweb-scan/issues"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/aciccarello/cobweb-scan.git"
+  },
+  "license": "MIT",
+  "author": "Anthony Ciccarello",
+  "type": "module",
+  "scripts": {
+    "download": "node download.js",
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "dependencies": {
+    "octokit": "^5.0.5"
+  }
+}

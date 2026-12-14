@@ -93,38 +93,59 @@ npm search --json <search_term> \
 
 NPM often has git repository URLs pointing to the actual git+ URL. With a regex search of `git\+(.*)\.git` you can replace with `$1`.
 
+## Running the project
+
+### Download data
+
+```
+export GITHUB_TOKEN="$(gh auth token)"
+npm run start
+```
+
+### Generate the website
+
+TBD
+
 ## Health Signals
 
 Here are some of the signals I'd like to capture:
 
 - Clear description signals
-    - [ ] Repo description
-    - [ ] Project URL
+    - [ ] Repo description (Github repo or project input file)
+    - [ ] Project URL (Github repo or project input file)
     - [ ] Project README.md
-    - [ ] Primary software language
+    - [ ] Software license (Github repo or deps.dev)
+    - [ ] Primary software language (Github repo)
+    - [ ] Funding link (Github repo or package managers)
 - Activity signals
     - [ ] Recent commits
     - [ ] Recent lines changed
-    - [ ] Latest release date
+    - [ ] Latest release date (Github repo or deps.dev)
+    - [ ] Latest push (Github repo)
     - [ ] Number of git tags
+    - [ ] Number of forks (Github repo or deps.dev)
 - Project health signals
-    - [ ] Open issues
-    - [ ] Open PRs
-    - [ ] Number of dependencies
+    - [ ] Open issues (Github repo)
+    - [ ] Open PRs (Github repo)
+    - [ ] Number of dependencies (deps.dev for packages, GitHub dependabot requires more access)
 - Security signals
     - [ ] SECURITY.md file
     - [ ] Dependency vulnerability scan results
 - Contributions
-    - [ ] How many package publisher
-    - [ ] How many repo maintainers
-    - [ ] How many git contributors
-    - [ ] CONTRIBUTING.md
-- Reach
-    - [ ] How many installs
-    - [ ] How many reviews
+    - [ ] How many package publishers (package managers)
+    - [ ] How many repo maintainers (Github repo)
+    - [ ] How many git contributors (Github repo but might require more access - getting nulls)
+    - [ ] CONTRIBUTING.md (GitHub repo)
+    - [ ] Good first issue label (Github repo)
+    - [ ] Contact link (Github repo)
+- Popularity
+    - [ ] How many installs (package managers)
+    - [ ] How many reviews (e.g. wordpress)
+    - [ ] How many stars (GitHub repo)
 - Qualitative signals
     - [ ] Readme clarity
     - [ ] Has unit tests
     - [ ] "Stable" release versioning
+    - [ ] OpenSSF Scorecard (deps.dev findings)
 
 See also: https://indieweb.org/2025/SD/opensource

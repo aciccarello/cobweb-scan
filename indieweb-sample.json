@@ -1,0 +1,65 @@
+[
+  {
+    "description": "📰 News aggregator for IndieWeb-related posts",
+    "name": "IndieNews",
+    "repo": "https://github.com/aaronpk/IndieNews",
+    "url": "https://news.indieweb.org/",
+    "categories": ["web-service"]
+  },
+  {
+    "description": "🖋 A Micropub client for creating posts",
+    "name": "Quill",
+    "repo": "https://github.com/aaronpk/Quill",
+    "url": "https://quill.p3k.io/",
+    "categories": ["web-service", "micropub"]
+  },
+  {
+    "description": "A Ruby gem for discovering a URL's IndieAuth, Micropub, Microsub, and Webmention endpoints.",
+    "url": "https://rubygems.org/gems/indieweb-endpoints",
+    "name": "indieweb-endpoints-ruby",
+    "repo": "https://github.com/indieweb/indieweb-endpoints-ruby",
+    "packages": {
+      "ruby": ["indieweb-endpoints"]
+    },
+    "categories": ["library"]
+  },
+  {
+    "description": "Tools to help you get the best out of your indieweb site",
+    "url": "http://indiewebify.me",
+    "name": "indiewebify.me",
+    "repo": "https://github.com/indieweb/indiewebify-me",
+    "categories": ["web-service", "microformats"]
+  },
+  {
+    "description": "Helps you establish your IndieWeb identity by extending the user profile to provide rel-me and h-card fields. It also includes a bundled installer for a core set of IndieWeb-related plugins.",
+    "url": "https://wordpress.org/plugins/indieweb/",
+    "name": "wordpress-indieweb",
+    "repo": "https://github.com/indieweb/wordpress-indieweb",
+    "packages": {
+      "wordpress": ["indieweb"]
+    }
+  },
+  {
+    "description": "A Micropub browser extension",
+    "name": "omnibear",
+    "repo": "https://github.com/omnibear/omnibear",
+    "url": "https://omnibear.com",
+    "categories": ["app", "micropub"]
+  },
+  {
+    "name": "@rmdes/indiekit-endpoint-webmention-sender",
+    "url": "https://github.com/rmdes/indiekit-endpoint-webmention-sender#readme",
+    "repo": "https://github.com/rmdes/indiekit-endpoint-webmention-sender",
+    "description": "Webmention sender endpoint for Indiekit. Automatically discovers and sends webmentions for published posts.",
+    "packages": {
+      "npm": ["@rmdes/indiekit-endpoint-webmention-sender"]
+    }
+  },
+  {
+    "name": "bridgy-fed",
+    "description": "A bridge between decentralized social networks",
+    "repo": "https://github.com/snarfed/bridgy-fed",
+    "url": "https://fed.brid.gy",
+    "categories": ["web-service"]
+  }
+]

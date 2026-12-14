@@ -1,0 +1,174 @@
+import projects from "./indieweb-projects.json" with { type: "json" };
+import { writeFile } from "node:fs/promises";
+import { getRepos } from "./apis/github.js";
+import { getPackageFindings } from "./apis/deps-dev.js";
+
+console.log(
+  "Checking the following projects",
+  projects.map(({ repo }) => repo).join("\n"),
+);
+const githubUrlRegex = /^https:\/\/github.com\/(.*)\/(.*)$/;
+const gitHubProjects = projects
+  .map(({ repo }) => {
+    const match = repo.match(githubUrlRegex);
+    if (!match) return null;
+    const [, owner, name] = match;
+    return {
+      url: repo,
+      owner,
+      name,
+    };
+  })
+  .filter((project) => project !== null)
+  .filter((project) => project.owner !== "aaronpk");
+
+// Get GitHub repository information using GraphQL API
+console.log(
+  "Fetching GitHub repo information for",
+  gitHubProjects.length,
+  "projects",
+);
+const githubReposRequest = getRepos(gitHubProjects);
+
+const packagesRequestBody = projects.flatMap(({ packages = {} }) => [
+  ...(packages.npm || []).map((name) => ({
+    packageKey: { system: "NPM", name },
+  })),
+  ...(packages.python || []).map((name) => ({
+    packageKey: { system: "PYPI", name },
+  })),
+  ...(packages.ruby || []).map((name) => ({
+    packageKey: { system: "RUBYGEMS", name },
+  })),
+  ...(packages.go || []).map((name) => ({
+    packageKey: { system: "GO", name },
+  })),
+]);
+const packageFindingsRequest = getPackageFindings(packagesRequestBody);
+
+// TODO: Get the list of dependencies for a package based on the version
+// Will show the dependency count on packages to encourage smaller dependency trees
+// Make sure to filter out "SELF" dependency
+
+// TODO: For NPM packages, use https://npmscan.com/api to get vulnerability information
+// Get findings for other dependencies so we can see how many vulnerabilities there are for deps
+// These will be combined into a security advisory list per package
+// https://api.deps.dev/v3alpha/systems/npm/packages/micropub-helper:findings
+// POST /v3alpha/findingsbatch
+
+// Get project information based on the GitHub repository URL
+// Mainly useful if they have scorecard results
+
+// TODO: For packages without scorecard findings
+// Consider running scorecard CLI
+const CLI_TO_RUN = `
+export GITHUB_AUTH_TOKEN="$(gh auth token)" 
+scorecard --repo=github.com/omnibear/omnibear --format=json
+`;
+
+// Combine data
+const [githubReposResponse, packageFindingsResponse] = await Promise.allSettled(
+  [githubReposRequest, packageFindingsRequest],
+);
+
+// Uses project objects so different maps are using the same refs
+const projectsByRepo = new Map(
+  projects
+    .filter((project) => project.repo)
+    .map((project) => [project.repo, project]),
+);
+/**
+ *
+ * @param {string} prefix Prefix to add to the package name
+ * @param {string[]} keys package names
+ * @param {typeof projects[0]} value
+ * @returns
+ */
+const addPrefixToPackages = (prefix, keys = [], value) =>
+  keys.map((key) => [`${prefix}:${key}`, value]);
+const projectsByPackage = new Map(
+  projects.flatMap((project) => {
+    const packages =
+      project.packages ?? /** @type {typeof project.packages} */ ({});
+
+    return [
+      ...addPrefixToPackages("crates", packages.crates, project),
+      ...addPrefixToPackages("go", packages.go, project),
+      ...addPrefixToPackages("npm", packages.npm, project),
+      ...addPrefixToPackages("php", packages.php, project),
+      ...addPrefixToPackages("python", packages.python, project),
+      ...addPrefixToPackages("ruby", packages.ruby, project),
+      ...addPrefixToPackages("rust", packages.rust, project),
+      ...addPrefixToPackages("wordpress", packages.wordpress, project),
+    ];
+  }),
+);
+
+/** @type {ReturnType<typeof getRepos> | undefined} */
+let githubReposData = undefined;
+if (githubReposResponse.status === "fulfilled") {
+  githubReposData = githubReposResponse.value;
+} else {
+  console.error(
+    "Failed to fetch GitHub repository information",
+    githubReposResponse.reason?.message ??
+      githubReposResponse.reason?.response?.errors ??
+      githubReposResponse.reason,
+  );
+  await writeFile(
+    "/tmp/github-error.json",
+    jsonFormat(githubReposResponse.reason),
+  );
+  console.log("Wrote GitHub error to /tmp/github-error.json");
+  if (githubReposResponse.reason?.request?.query) {
+    await writeFile(
+      "/tmp/github-error-query.txt",
+      githubReposResponse.reason.request.query,
+    );
+    console.log("Wrote GitHub error query to /tmp/github-error-query.txt");
+  }
+  githubReposData = githubReposResponse.reason?.data;
+}
+// GraphQL response can still return data even with an error
+if (githubReposData) {
+  Object.values(githubReposData).forEach((repoGhData) => {
+    const currentProject = projectsByRepo.get(repoGhData?.url);
+    if (repoGhData?.url && currentProject) {
+      currentProject.github = repoGhData;
+    }
+  });
+}
+
+/** @type {ReturnType<typeof getPackageFindings>} */
+let packageFindingsData = undefined;
+if (packageFindingsResponse.status === "fulfilled") {
+  packageFindingsData = await packageFindingsResponse.value;
+} else {
+  console.error(
+    "Failed to fetch package findings",
+    packageFindingsResponse.reason,
+  );
+  await writeFile(
+    "/tmp/package-findings-error.json",
+    jsonFormat(packageFindingsResponse.reason),
+  );
+  console.log(
+    "Wrote package findings error to /tmp/package-findings-error.json",
+  );
+}
+
+await writeFile("./site/_data/github-repos.json", jsonFormat(githubReposData));
+await writeFile(
+  "./site/_data/package-findings.json",
+  jsonFormat(packageFindingsData),
+);
+await writeFile("./site/_data/combined-data.json", jsonFormat(projects));
+
+/**
+ *
+ * @param {unknown} data
+ * @returns {string} Formatted JSON string with indentation
+ */
+function jsonFormat(data) {
+  return JSON.stringify(data, null, 2) || "{}";
+}
