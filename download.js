@@ -170,7 +170,7 @@ if (packageFindingsResponse.status === "fulfilled") {
       if (!currentProject.packageFindings) {
         currentProject.packageFindings = {};
       }
-      currentProject.packageFindings[packageKey] = response;
+      currentProject.packageFindings[packageKey] = response.findings;
     } else {
       console.warn(
         `No project found for package key: ${packageKey} of request:`,
