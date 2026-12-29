@@ -23,7 +23,7 @@
     "dev": "eleventy --serve",
     "deploy": "npm run build && npm run deploy:upload",
     "deploy:upload": "xmit cobweb.ciccarello.me _site",
-    "test": "echo \"Error: no test specified\" && exit 1"
+    "test": "node --test"
   },
   "dependencies": {
     "@11ty/font-awesome": "^2.2.0",

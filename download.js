@@ -1,6 +1,7 @@
 import { writeFile } from "node:fs/promises";
 import { getRepos } from "./apis/github.js";
 import { getPackageFindings } from "./apis/deps-dev.js";
+import { getDependencyReports } from "./apis/dependencies.js";
 import { loadCatalog } from "./scripts/load-catalog.js";
 
 /** @import { Project } from "./scripts/load-catalog.js" */
@@ -48,16 +49,6 @@ const packagesRequestBody = projects.flatMap(({ packages = {} }) => [
   })),
 ]);
 const packageFindingsRequest = getPackageFindings(packagesRequestBody);
-
-// TODO: Get the list of dependencies for a package based on the version
-// Will show the dependency count on packages to encourage smaller dependency trees
-// Make sure to filter out "SELF" dependency
-
-// TODO: For NPM packages, use https://npmscan.com/api to get vulnerability information
-// Get findings for other dependencies so we can see how many vulnerabilities there are for deps
-// These will be combined into a security advisory list per package
-// https://api.deps.dev/v3alpha/systems/npm/packages/micropub-helper:findings
-// POST /v3alpha/findingsbatch
 
 // Get project information based on the GitHub repository URL
 // Mainly useful if they have scorecard results
@@ -195,6 +186,29 @@ if (packageFindingsResponse.status === "fulfilled") {
       `deps.dev package report failed: ${packageFindingsResponse.reason?.message ?? packageFindingsResponse.reason}`,
     ),
   );
+}
+
+// Dependency counts and vulnerabilities for each package's default version
+try {
+  const { reports, errors: reportErrors } = await getDependencyReports(
+    (packageFindingsData?.responses ?? []).flatMap(({ request, findings }) => {
+      const versionKey = findings?.defaultVersion?.versionKey;
+      if (!versionKey) return [];
+      const { system, name } = request.packageKey;
+      return [{ key: `${mapPackageSystem(system)}:${name}`, versionKey }];
+    }),
+  );
+  errors.push(...reportErrors);
+  reports.forEach((report, packageKey) => {
+    const currentProject = projectsByPackage.get(packageKey);
+    if (currentProject) {
+      currentProject.dependencies ??= {};
+      currentProject.dependencies[packageKey] = report;
+    }
+  });
+} catch (error) {
+  console.error("Failed to fetch dependency reports", error);
+  errors.push(error);
 }
 
 await writeFile("./site/_data/github-repos.json", jsonFormat(githubReposData));

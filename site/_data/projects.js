@@ -53,6 +53,7 @@ export default async function () {
           version:
             findings[`${ecosystem}:${name}`]?.defaultVersion?.versionKey
               ?.version || undefined,
+          dependencies: project.dependencies?.[`${ecosystem}:${name}`],
         })),
     );
 
