@@ -120,4 +120,5 @@ on the first of each month, and on manual dispatch. It runs in the `Production`
 environment, which needs the following:
 
 - `XMIT_KEY`: environment secret with the xmit API key used to upload the built site
-- `GITHUB_TOKEN`: automatically provided by GitHub Actions with read-only access; no secret is needed
+- `GH_READ_TOKEN`: environment secret with a fine-grained GitHub personal access token limited to read-only access to public repositories.
+  The workflow passes it to the download script as `GITHUB_TOKEN`.
