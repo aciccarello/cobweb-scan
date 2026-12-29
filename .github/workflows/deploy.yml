@@ -1,0 +1,51 @@
+name: Deploy
+
+on:
+  push:
+    branches:
+      - main
+  schedule:
+    - cron: "0 6 1 * *"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: cobweb-refresh-deploy
+  cancel-in-progress: false
+
+jobs:
+  refresh-and-deploy:
+    runs-on: ubuntu-latest
+    environment: Production
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version-file: ".nvmrc"
+          cache: "npm"
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Validate project catalog
+        run: npm run validate
+
+      - name: Download maintenance reports
+        env:
+          GITHUB_TOKEN: ${{ secrets.GH_READ_TOKEN }}
+        run: npm run download
+
+      - name: Build website
+        run: npm run build
+
+      - name: Deploy to xmit
+        env:
+          XMIT_KEY: ${{ secrets.XMIT_KEY }}
+        run: npm run deploy:upload

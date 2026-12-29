@@ -1,7 +1,11 @@
-import projects from "./indieweb-projects.json" with { type: "json" };
 import { writeFile } from "node:fs/promises";
 import { getRepos } from "./apis/github.js";
 import { getPackageFindings } from "./apis/deps-dev.js";
+import { loadCatalog } from "./scripts/load-catalog.js";
+
+/** @import { Project } from "./scripts/load-catalog.js" */
+
+const projects = (await loadCatalog()).flatMap((entry) => entry.projects);
 
 console.log(
   "Checking the following projects",
@@ -80,7 +84,7 @@ const projectsByRepo = new Map(
  *
  * @param {string} prefix Prefix to add to the package name
  * @param {string[]} keys package names
- * @param {typeof projects[0]} value
+ * @param {Project} value
  * @returns
  */
 const addPrefixToPackages = (prefix, keys = [], value) =>
@@ -102,6 +106,10 @@ const projectsByPackage = new Map(
     ];
   }),
 );
+
+// Failures are thrown after writing so partial data can still be rendered
+/** @type {Error[]} */
+const errors = [];
 
 /** @type {ReturnType<typeof getRepos> | undefined} */
 let githubReposData = undefined;
@@ -127,6 +135,14 @@ if (githubReposResponse.status === "fulfilled") {
     console.log("Wrote GitHub error query to /tmp/github-error-query.txt");
   }
   githubReposData = githubReposResponse.reason?.data;
+  if (!githubReposData || Object.keys(githubReposData).length === 0) {
+    errors.push(
+      new Error(
+        "GitHub repository report failed and returned no usable data",
+        { cause: githubReposResponse.reason },
+      ),
+    );
+  }
 }
 // GraphQL response can still return data even with an error
 if (githubReposData) {
@@ -142,20 +158,25 @@ if (githubReposData) {
 let packageFindingsData = undefined;
 if (packageFindingsResponse.status === "fulfilled") {
   packageFindingsData = await packageFindingsResponse.value;
-  packageFindingsData?.responses?.forEach((response) => {
-	const packageKey = `${mapPackageSystem(response.request.packageKey.system)}:${response.request.packageKey.name}`;
-  const currentProject = projectsByPackage.get(packageKey);
-  if (currentProject) {
-    if (!currentProject.packageFindings) {
-      currentProject.packageFindings = {};
-    }
-    currentProject.packageFindings[packageKey] = response.findings;
-  } else {
-    console.warn(
-      `No project found for package key: ${packageKey} of request:`,
-      response?.request,
+  if (!Array.isArray(packageFindingsData?.responses)) {
+    errors.push(
+      new Error("deps.dev package report returned an invalid response"),
     );
   }
+  packageFindingsData?.responses?.forEach((response) => {
+    const packageKey = `${mapPackageSystem(response.request.packageKey.system)}:${response.request.packageKey.name}`;
+    const currentProject = projectsByPackage.get(packageKey);
+    if (currentProject) {
+      if (!currentProject.packageFindings) {
+        currentProject.packageFindings = {};
+      }
+      currentProject.packageFindings[packageKey] = response.findings;
+    } else {
+      console.warn(
+        `No project found for package key: ${packageKey} of request:`,
+        response?.request,
+      );
+    }
   });
 } else {
   console.error(
@@ -169,6 +190,11 @@ if (packageFindingsResponse.status === "fulfilled") {
   console.log(
     "Wrote package findings error to /tmp/package-findings-error.json",
   );
+  errors.push(
+    new Error(
+      `deps.dev package report failed: ${packageFindingsResponse.reason?.message ?? packageFindingsResponse.reason}`,
+    ),
+  );
 }
 
 await writeFile("./site/_data/github-repos.json", jsonFormat(githubReposData));
@@ -177,6 +203,10 @@ await writeFile(
   jsonFormat(packageFindingsData),
 );
 await writeFile("./site/_data/combined-data.json", jsonFormat(projects));
+
+if (errors.length) {
+  throw new AggregateError(errors, "Some reports failed to download");
+}
 
 /**
  *

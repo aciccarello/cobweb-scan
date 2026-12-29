@@ -1,0 +1,21 @@
+[
+  {
+    "name": "micropub.js",
+    "description": "A micropub helper library for JavaScript.",
+    "repo": "https://github.com/grantcodes/micropub",
+    "url": "https://grantcodes.github.io/micropub/",
+    "packages": {
+      "npm": ["micropub"]
+    },
+    "categories": ["micropub", "library"]
+  },
+  {
+    "name": "rel-parser",
+    "description": "A simple JavaScript rel scraper function for html and headers",
+    "repo": "https://github.com/grantcodes/rel-parser",
+    "packages": {
+      "npm": ["rel-parser"]
+    },
+    "categories": ["microformats", "library"]
+  }
+]

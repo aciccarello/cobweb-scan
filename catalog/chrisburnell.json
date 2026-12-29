@@ -1,0 +1,12 @@
+[
+  {
+    "description": "Cache webmentions using eleventy-fetch and make them available to use in collections, layouts, pages, etc. in Eleventy.",
+    "name": "eleventy-cache-webmentions",
+    "repo": "https://github.com/chrisburnell/eleventy-cache-webmentions",
+    "url": "https://chrisburnell.com/eleventy-cache-webmentions/",
+    "categories": ["library", "webmention"],
+    "packages": {
+      "npm": ["@chrisburnell/eleventy-cache-webmentions"]
+    }
+  }
+]

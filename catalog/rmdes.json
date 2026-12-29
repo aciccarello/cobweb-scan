@@ -1,0 +1,182 @@
+[
+  {
+    "name": "@rmdes/indiekit-endpoint-activitypub",
+    "url": "https://github.com/rmdes/indiekit-endpoint-activitypub#readme",
+    "repo": "https://github.com/rmdes/indiekit-endpoint-activitypub",
+    "description": "ActivityPub federation endpoint for Indiekit via Fedify. Adds full fediverse support: actor, inbox, outbox, followers, following, syndication, and Mastodon migration.",
+    "packages": {
+      "npm": ["@rmdes/indiekit-endpoint-activitypub"]
+    }
+  },
+  {
+    "name": "@rmdes/indiekit-endpoint-blogroll",
+    "url": "https://github.com/rmdes/indiekit-endpoint-blogroll",
+    "repo": "https://github.com/rmdes/indiekit-endpoint-blogroll",
+    "description": "Blogroll endpoint for Indiekit. Aggregates blog feeds from OPML, JSON feeds, or manual entry.",
+    "packages": {
+      "npm": ["@rmdes/indiekit-endpoint-blogroll"]
+    }
+  },
+  {
+    "name": "@rmdes/indiekit-endpoint-comments",
+    "url": "https://github.com/rmdes/indiekit-endpoint-comments#readme",
+    "repo": "https://github.com/rmdes/indiekit-endpoint-comments",
+    "description": "Comment endpoint for Indiekit. Allows visitors to authenticate via IndieAuth/RelMeAuth and post comments on blog posts.",
+    "packages": {
+      "npm": ["@rmdes/indiekit-endpoint-comments"]
+    }
+  },
+  {
+    "name": "@rmdes/indiekit-endpoint-cv",
+    "url": "https://github.com/rmdes/indiekit-endpoint-cv",
+    "repo": "https://github.com/rmdes/indiekit-endpoint-cv",
+    "description": "CV/Resume editor endpoint for Indiekit. Manage work experience, projects, skills, education, and interests from the admin UI.",
+    "packages": {
+      "npm": ["@rmdes/indiekit-endpoint-cv"]
+    }
+  },
+  {
+    "name": "@rmdes/indiekit-endpoint-donation",
+    "url": "https://github.com/rmdes/indiekit-endpoint-donation",
+    "repo": "https://github.com/rmdes/indiekit-endpoint-donation",
+    "description": "Stripe-backed donation endpoint for Indiekit. Treats Stripe Products as campaigns, PaymentIntents/Checkout Sessions as donations, exposes admin UI + public stats API + rebuild trigger.",
+    "packages": {
+      "npm": ["@rmdes/indiekit-endpoint-donation"]
+    }
+  },
+  {
+    "name": "@rmdes/indiekit-endpoint-funkwhale",
+    "url": "https://github.com/rmdes/indiekit-endpoint-funkwhale",
+    "repo": "https://github.com/rmdes/indiekit-endpoint-funkwhale",
+    "description": "Funkwhale listening activity endpoint for Indiekit. Display listening history, favorites, and statistics.",
+    "packages": {
+      "npm": ["@rmdes/indiekit-endpoint-funkwhale"]
+    }
+  },
+  {
+    "name": "@rmdes/indiekit-endpoint-github",
+    "url": "https://github.com/rmdes/indiekit-endpoint-github",
+    "repo": "https://github.com/rmdes/indiekit-endpoint-github",
+    "description": "GitHub activity endpoint for Indiekit. Display commits, stars, contributions, and featured repositories.",
+    "packages": {
+      "npm": ["@rmdes/indiekit-endpoint-github"]
+    }
+  },
+  {
+    "name": "@rmdes/indiekit-endpoint-homepage",
+    "url": "https://github.com/rmdes/indiekit-endpoint-homepage",
+    "repo": "https://github.com/rmdes/indiekit-endpoint-homepage",
+    "description": "Homepage builder endpoint for Indiekit. Configure layout, sections, and sidebar widgets from the admin UI.",
+    "packages": {
+      "npm": ["@rmdes/indiekit-endpoint-homepage"]
+    }
+  },
+  {
+    "name": "@rmdes/indiekit-endpoint-lastfm",
+    "url": "https://github.com/rmdes/indiekit-endpoint-lastfm",
+    "repo": "https://github.com/rmdes/indiekit-endpoint-lastfm",
+    "description": "Last.fm scrobble and listening activity endpoint for Indiekit. Display listening history, loved tracks, and statistics.",
+    "packages": {
+      "npm": ["@rmdes/indiekit-endpoint-lastfm"]
+    }
+  },
+  {
+    "name": "@rmdes/indiekit-endpoint-microsub",
+    "url": "https://github.com/rmdes/indiekit-endpoint-microsub",
+    "repo": "https://github.com/rmdes/indiekit-endpoint-microsub",
+    "description": "Microsub endpoint for Indiekit. Enables subscribing to feeds and reading content using the Microsub protocol.",
+    "packages": {
+      "npm": ["@rmdes/indiekit-endpoint-microsub"]
+    }
+  },
+  {
+    "name": "@rmdes/indiekit-endpoint-podroll",
+    "url": "https://github.com/rmdes/indiekit-endpoint-podroll",
+    "repo": "https://github.com/rmdes/indiekit-endpoint-podroll",
+    "description": "Podcast roll endpoint for Indiekit. Aggregates podcast episodes from FreshRSS, displays on frontend with OPML sidebar.",
+    "packages": {
+      "npm": ["@rmdes/indiekit-endpoint-podroll"]
+    }
+  },
+  {
+    "name": "@rmdes/indiekit-endpoint-posts",
+    "url": "https://github.com/rmdes/indiekit-endpoint-posts",
+    "repo": "https://github.com/rmdes/indiekit-endpoint-posts",
+    "description": "Post management endpoint for Indiekit with syndicate form fix. View posts published by your Micropub endpoint and publish new posts to it.",
+    "packages": {
+      "npm": ["@rmdes/indiekit-endpoint-posts"]
+    }
+  },
+  {
+    "name": "@rmdes/indiekit-endpoint-rss",
+    "url": "https://github.com/rmdes/indiekit-endpoint-rss",
+    "repo": "https://github.com/rmdes/indiekit-endpoint-rss",
+    "description": "RSS feed reader endpoint for Indiekit. Aggregates multiple feeds, caches in MongoDB, displays on frontend.",
+    "packages": {
+      "npm": ["@rmdes/indiekit-endpoint-rss"]
+    }
+  },
+  {
+    "name": "@rmdes/indiekit-endpoint-syndicate",
+    "url": "https://github.com/rmdes/indiekit-endpoint-syndicate",
+    "repo": "https://github.com/rmdes/indiekit-endpoint-syndicate",
+    "description": "Syndication endpoint for Indiekit. Fork of @indiekit/endpoint-syndicate with batch syndication support and bug fixes.",
+    "packages": {
+      "npm": ["@rmdes/indiekit-endpoint-syndicate"]
+    }
+  },
+  {
+    "name": "@rmdes/indiekit-endpoint-webmention-io",
+    "url": "https://github.com/rmdes/indiekit-endpoint-webmention-io",
+    "repo": "https://github.com/rmdes/indiekit-endpoint-webmention-io",
+    "description": "Webmention moderation endpoint for Indiekit. Syncs webmentions from webmention.io into MongoDB with delete, block, and privacy removal capabilities.",
+    "packages": {
+      "npm": ["@rmdes/indiekit-endpoint-webmention-io"]
+    }
+  },
+  {
+    "name": "@rmdes/indiekit-endpoint-webmention-sender",
+    "url": "https://github.com/rmdes/indiekit-endpoint-webmention-sender#readme",
+    "repo": "https://github.com/rmdes/indiekit-endpoint-webmention-sender",
+    "description": "Webmention sender endpoint for Indiekit. Automatically discovers and sends webmentions for published posts.",
+    "packages": {
+      "npm": ["@rmdes/indiekit-endpoint-webmention-sender"]
+    }
+  },
+  {
+    "name": "@rmdes/indiekit-frontend",
+    "url": "https://github.com/rmdes/indiekit-frontend#readme",
+    "repo": "https://github.com/rmdes/indiekit-frontend",
+    "description": "Frontend components for Indiekit (fork with floating toolbar)",
+    "packages": {
+      "npm": ["@rmdes/indiekit-frontend"]
+    }
+  },
+  {
+    "name": "@rmdes/indiekit-startup-gate",
+    "url": "https://github.com/rmdes/indiekit-startup-gate#readme",
+    "repo": "https://github.com/rmdes/indiekit-startup-gate",
+    "description": "Defers plugin background tasks until the Indiekit host signals readiness (e.g., after Eleventy build completes).",
+    "packages": {
+      "npm": ["@rmdes/indiekit-startup-gate"]
+    }
+  },
+  {
+    "name": "@rmdes/indiekit-syndicator-bluesky",
+    "url": "https://github.com/rmdes/indiekit-syndicator-bluesky#readme",
+    "repo": "https://github.com/rmdes/indiekit-syndicator-bluesky",
+    "description": "Bluesky syndicator for Indiekit with external like support",
+    "packages": {
+      "npm": ["@rmdes/indiekit-syndicator-bluesky"]
+    }
+  },
+  {
+    "name": "@rmdes/indiekit-syndicator-mastodon",
+    "url": "https://github.com/rmdes/indiekit-syndicator-mastodon#readme",
+    "repo": "https://github.com/rmdes/indiekit-syndicator-mastodon",
+    "description": "Mastodon syndicator for Indiekit with external like support",
+    "packages": {
+      "npm": ["@rmdes/indiekit-syndicator-mastodon"]
+    }
+  }
+]

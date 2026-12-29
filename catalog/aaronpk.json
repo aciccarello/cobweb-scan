@@ -1,0 +1,93 @@
+[
+  {
+    "description": "Aperture is a Microsub server. Currently in beta.",
+    "name": "Aperture",
+    "repo": "https://github.com/aaronpk/Aperture",
+    "url": "https://aperture.p3k.io",
+    "categories": ["web-service", "microsub"]
+  },
+  {
+    "description": "Compass is a GPS tracking server that stores data in flat files.",
+    "name": "Compass",
+    "repo": "https://github.com/aaronpk/Compass",
+    "url": "",
+    "categories": ["web-service", "self-hosted"]
+  },
+  {
+    "description": "📰 News aggregator for IndieWeb-related posts",
+    "name": "IndieNews",
+    "repo": "https://github.com/aaronpk/IndieNews",
+    "url": "https://news.indieweb.org/",
+    "categories": ["web-service"]
+  },
+  {
+    "description": "an event listing website",
+    "name": "Meetable",
+    "repo": "https://github.com/aaronpk/Meetable",
+    "url": "https://meetable.org",
+    "categories": ["web-service"]
+  },
+  {
+    "description": "Monocle is a reader app that talks to a Microsub server",
+    "name": "Monocle",
+    "repo": "https://github.com/aaronpk/Monocle",
+    "url": "https://monocle.p3k.app",
+    "categories": ["web-service", "micropub"]
+  },
+  {
+    "description": "",
+    "name": "OwnYourSwarm",
+    "repo": "https://github.com/aaronpk/OwnYourSwarm",
+    "url": "https://aaronparecki.com/2017/03/19/7/day-89-ownyourswarm",
+    "categories": ["web-service", "micropub"]
+  },
+  {
+    "description": "Bridge Slack rooms to IRC channels",
+    "name": "Slack-IRC-Gateway",
+    "repo": "https://github.com/aaronpk/Slack-IRC-Gateway",
+    "url": "",
+    "categories": ["web-service"]
+  },
+  {
+    "description": "Telegraph is an API for sending Webmentions",
+    "name": "Telegraph",
+    "repo": "https://github.com/aaronpk/Telegraph",
+    "url": "https://telegraph.p3k.io",
+    "categories": ["web-service", "webmention"]
+  },
+  {
+    "description": "X-Ray returns structured data from any URL",
+    "name": "XRay",
+    "repo": "https://github.com/aaronpk/XRay",
+    "url": "https://xray.p3k.app",
+    "categories": ["web-service", "microformats"]
+  },
+  {
+    "description": "Sign in with your domain name",
+    "name": "indielogin.com",
+    "repo": "https://github.com/aaronpk/indielogin.com",
+    "url": "https://indielogin.com",
+    "categories": ["web-service", "indieauth"]
+  },
+  {
+    "description": "Micropub test suite and debugging utility",
+    "name": "micropub.rocks",
+    "repo": "https://github.com/aaronpk/micropub.rocks",
+    "url": "https://micropub.rocks",
+    "categories": ["documentation", "testing", "micropub"]
+  },
+  {
+    "description": "Easily enable webmentions on any web site",
+    "name": "webmention.io",
+    "repo": "https://github.com/aaronpk/webmention.io",
+    "url": "https://webmention.io/",
+    "categories": ["web-service", "webmention"]
+  },
+  {
+    "description": "a webmention validator and test suite",
+    "name": "webmention.rocks",
+    "repo": "https://github.com/aaronpk/webmention.rocks",
+    "url": "https://webmention.rocks",
+    "categories": ["documentation", "testing", "webmention"]
+  }
+]

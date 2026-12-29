@@ -2,9 +2,9 @@ name: Validate JSON
 
 on:
   pull_request:
-    paths:
-      - "indieweb-projects.json"
-      - ".github/workflows/json-validate.yml"
+
+permissions:
+  contents: read
 
 jobs:
   validate:
@@ -12,7 +12,14 @@ jobs:
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
-
-      - name: Validate indieweb-projects.json
-        run: |
-          node -e "JSON.parse(require('fs').readFileSync('indieweb-projects.json', 'utf8')); console.log('Valid JSON: indieweb-projects.json');"
+        with:
+          persist-credentials: false
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version-file: ".nvmrc"
+          cache: "npm"
+      - name: Install dependencies
+        run: npm ci
+      - name: Validate project catalog
+        run: npm run validate

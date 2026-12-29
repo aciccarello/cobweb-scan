@@ -18,6 +18,7 @@
   "type": "module",
   "scripts": {
     "download": "node download.js",
+    "validate": "node scripts/validate-projects.js",
     "build": "eleventy",
     "dev": "eleventy --serve",
     "deploy": "npm run build && npm run deploy:upload",
@@ -32,9 +33,9 @@
   },
   "devDependencies": {
     "@11ty/eleventy": "^3.1.8",
-    "@xmit.co/xmit": "^0.5.2-0"
+    "@xmit.co/xmit": "^0.5.4-1"
   },
   "allowScripts": {
-    "@xmit.co/xmit@0.5.2-0": true
+    "@xmit.co/xmit@0.5.4-1": true
   }
 }

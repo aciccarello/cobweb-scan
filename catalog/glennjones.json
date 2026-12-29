@@ -1,0 +1,12 @@
+[
+  {
+    "name": "microformat-shiv",
+    "url": "http://microformat-shiv.com",
+    "repo": "https://github.com/glennjones/microformat-shiv",
+    "description": "A cross browser JavaScript Microformats 2 parser",
+    "packages": {
+      "npm": ["microformat-shiv"]
+    },
+    "categories": ["library", "microformats"]
+  }
+]
