@@ -1,0 +1,56 @@
+[
+  {
+    "description": "H2VX microformats to vCard/iCalendar converter, test dev.h2vx.com for issues",
+    "name": "h2vx.com",
+    "repo": "https://github.com/microformats/h2vx.com",
+    "url": "http://microformats.org/wiki/h2vx",
+    "categories": ["web-service", "microformats"]
+  },
+  {
+    "description": "Microformats2 parser written in Python",
+    "name": "mf2py",
+    "repo": "https://github.com/microformats/mf2py",
+    "url": "http://microformats.github.io/mf2py/",
+    "packages": {
+      "python": ["mf2py"]
+    },
+    "categories": ["library", "microformats"]
+  },
+  {
+    "description": "Microformats parser for node.js",
+    "name": "microformat-node",
+    "repo": "https://github.com/microformats/microformat-node",
+    "url": "http://glennjones.net/tools/microformats/",
+    "packages": {
+      "npm": ["microformat-node"]
+    },
+    "categories": ["library", "microformats"]
+  },
+  {
+    "description": "A JavaScript microformats parser for the browser and node.js",
+    "name": "microformats-parser",
+    "repo": "https://github.com/microformats/microformats-parser",
+    "url": "https://microformats.github.io/microformats-parser/",
+    "packages": {
+      "npm": ["microformats-parser"]
+    },
+    "categories": ["library", "microformats"]
+  },
+  {
+    "description": "php-mf2 is a pure, generic microformats-2 parser for PHP. It makes HTML as easy to consume as JSON.",
+    "name": "php-mf2",
+    "repo": "https://github.com/microformats/php-mf2",
+    "url": "",
+    "packages": {
+      "php": ["mf2/mf2"]
+    },
+    "categories": ["library", "microformats"]
+  },
+  {
+    "description": "Microformats test suite",
+    "name": "microformats/tests",
+    "repo": "https://github.com/microformats/tests",
+    "url": "http://microformats.org/wiki/microformats2",
+    "categories": ["microformats"]
+  }
+]

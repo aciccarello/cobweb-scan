@@ -60,7 +60,15 @@ export async function getPackageFindings(packages) {
     body: JSON.stringify({ requests: packages }),
   });
 
-  return request.then((res) => res.json());
+  return request.then(async (res) => {
+    if (!res.ok) {
+      const body = await res.text();
+      throw new Error(
+        `deps.dev findings request failed (${res.status} ${res.statusText}): ${body}`,
+      );
+    }
+    return res.json();
+  });
 }
 
 const exampleFindingResponse = {

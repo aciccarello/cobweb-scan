@@ -1,0 +1,16 @@
+[
+  {
+    "description": "A Micropub browser extension",
+    "name": "omnibear",
+    "repo": "https://github.com/omnibear/omnibear",
+    "url": "https://omnibear.com",
+    "categories": ["app", "micropub"]
+  },
+  {
+    "description": "Public website for Omnibear",
+    "name": "omnibear-site",
+    "repo": "https://github.com/omnibear/omnibear-site",
+    "url": "https://omnibear.com",
+    "categories": ["documentation", "micropub"]
+  }
+]

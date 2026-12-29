@@ -1,0 +1,16 @@
+[
+  {
+    "name": "bridgy",
+    "description": "Connects your web site to social media. Likes, retweets, mentions, cross-posting, and more...",
+    "repo": "https://github.com/snarfed/bridgy",
+    "url": "https://brid.gy",
+    "categories": ["web-service"]
+  },
+  {
+    "name": "bridgy-fed",
+    "description": "A bridge between decentralized social networks",
+    "repo": "https://github.com/snarfed/bridgy-fed",
+    "url": "https://fed.brid.gy",
+    "categories": ["web-service"]
+  }
+]

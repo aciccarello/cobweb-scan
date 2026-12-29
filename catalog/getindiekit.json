@@ -1,0 +1,37 @@
+[
+  {
+    "description": "The little Node.js server with all the parts needed to publish content to your personal website and share it on social networks.",
+    "name": "indiekit",
+    "repo": "https://github.com/getindiekit/indiekit",
+    "url": "https://getindiekit.com",
+    "categories": ["self-hosted", "micropub"],
+    "packages": {
+      "npm": [
+        "@indiekit/error",
+        "@indiekit/frontend",
+        "@indiekit/util",
+        "@indiekit/preset-jekyll",
+        "@indiekit/endpoint-micropub",
+        "@indiekit/syndicator-mastodon",
+        "@indiekit/post-type-reply",
+        "@indiekit/post-type-bookmark",
+        "@indiekit/store-github",
+        "@indiekit/post-type-like",
+        "@indiekit/endpoint-auth",
+        "@indiekit/post-type-article",
+        "@indiekit/post-type-note",
+        "@indiekit/post-type-photo",
+        "@indiekit/post-type-rsvp"
+      ]
+    }
+  },
+  {
+    "name": "mf2tojf2",
+    "repo": "https://github.com/getindiekit/mf2tojf2",
+    "description": "Convert MF2 to JF2.",
+    "packages": {
+      "npm": ["@paulrobertlloyd/mf2tojf2"]
+    },
+    "categories": ["library", "microformats"]
+  }
+]

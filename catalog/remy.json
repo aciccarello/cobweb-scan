@@ -1,0 +1,12 @@
+[
+  {
+    "name": "@remy/webmention",
+    "description": "webmention check service",
+    "repo": "https://github.com/remy/wm",
+    "url": "https://webmention.app/",
+    "packages": {
+      "npm": ["@remy/webmention"]
+    },
+    "categories": ["webmention", "library", "web-service"]
+  }
+]
