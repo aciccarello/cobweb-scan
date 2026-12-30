@@ -3,6 +3,7 @@ import { getRepos } from "./apis/github.js";
 import { getPackageFindings } from "./apis/deps-dev.js";
 import { getDependencyReports } from "./apis/dependencies.js";
 import { getPluginInformation } from "./apis/wordpress.js";
+import { getScorecard } from "./apis/scorecard.js";
 import { loadCatalog } from "./scripts/load-catalog.js";
 
 /** @import { Project } from "./scripts/load-catalog.js" */
@@ -34,6 +35,9 @@ console.log(
   "projects",
 );
 const githubReposRequest = getRepos(gitHubProjects);
+const scorecardRequest = Promise.allSettled(
+  gitHubProjects.map(({ owner, name }) => getScorecard(owner, name)),
+);
 
 const packagesRequestBody = projects.flatMap(({ packages = {} }) => [
   ...(packages.npm || []).map((name) => ({
@@ -56,16 +60,6 @@ const wordpressSlugs = [...new Set(
 const wordpressRequest = Promise.allSettled(
   wordpressSlugs.map((slug) => getPluginInformation(slug)),
 );
-
-// Get project information based on the GitHub repository URL
-// Mainly useful if they have scorecard results
-
-// TODO: For packages without scorecard findings
-// Consider running scorecard CLI
-const CLI_TO_RUN = `
-export GITHUB_AUTH_TOKEN="$(gh auth token)" 
-scorecard --repo=github.com/omnibear/omnibear --format=json
-`;
 
 // Combine data
 const [githubReposResponse, packageFindingsResponse] = await Promise.allSettled(
@@ -108,6 +102,20 @@ const projectsByPackage = new Map(
 // Failures are thrown after writing so partial data can still be rendered
 /** @type {Error[]} */
 const errors = [];
+
+const scorecardResponses = await scorecardRequest;
+scorecardResponses.forEach((response, index) => {
+  const { url } = gitHubProjects[index];
+  if (response.status === "rejected") {
+    console.error(`Failed to fetch Scorecard for ${url}`, response.reason);
+    errors.push(new Error(`Scorecard report failed for ${url}`, {
+      cause: response.reason,
+    }));
+    return;
+  }
+  const project = projectsByRepo.get(url);
+  if (project) project.scorecard = response.value;
+});
 
 const wordpressResponses = await wordpressRequest;
 wordpressResponses.forEach((response, index) => {

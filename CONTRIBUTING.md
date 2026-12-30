@@ -99,6 +99,14 @@ missing dates sort last.
 
 To load the source data from APIs, you will need a GitHub auth token.
 
+Downloads also query the public OpenSSF Scorecard API for each GitHub repository,
+without additional credentials. Published results are stored in the project's
+`scorecard` field and control whether its Scorecard badge is displayed.
+A 404 means no published result is available; the page shows setup instructions
+instead of a badge. Other API failures are reported after partial data is written.
+To enable a badge, configure the [Scorecard action](https://github.com/ossf/scorecard-action#installation)
+and follow its instructions for publishing results (`publish_results: true`).
+
 ```
 export GITHUB_TOKEN="$(gh auth token)"
 npm run validate

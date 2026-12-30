@@ -87,6 +87,7 @@ export default async function () {
           license: project.github?.licenseInfo,
           firstIssueLabel: getFirstIssueLabel(project),
           github: project.github || null,
+          scorecard: project.scorecard,
         };
       })
       // Sort by github stars, then name
