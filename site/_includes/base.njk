@@ -14,7 +14,7 @@
 		<script type="module" src="/assets/common.js" ></script>
 	</head>
 	<body class="terminal" data-syntax-theme="cobalt2">
-		<div class="container">
+		<div class="{% if page.url == '/projects/' %}container-fluid{% else %}container{% endif %}">
 			<header class="terminal-nav">
 				<div class="terminal-logo">
 					<div class="logo">
