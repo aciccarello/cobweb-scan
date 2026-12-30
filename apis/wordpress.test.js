@@ -43,4 +43,6 @@ test("rejects API errors and invalid success responses", async (t) => {
     slug: "indieweb", version: "",
   }));
   await assert.rejects(getPluginInformation("indieweb"), /invalid plugin information/);
+  fetch.mock.mockImplementation(async () => Response.json(null));
+  await assert.rejects(getPluginInformation("indieweb"), /invalid plugin information/);
 });

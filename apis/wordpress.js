@@ -15,6 +15,11 @@ export async function getPluginInformation(slug) {
   }
   /** @type {typeof exampleResponse | {error: string}} */
   const plugin = await response.json();
+  if (!plugin || typeof plugin !== "object") {
+    throw new Error(
+      `WordPress plugin ${slug} returned invalid plugin information`,
+    );
+  }
   if ("error" in plugin && plugin?.error) {
     throw new Error(`WordPress plugin ${slug}: ${plugin.error}`);
   }
