@@ -99,6 +99,15 @@ missing dates sort last.
 
 To load the source data from APIs, you will need a GitHub auth token.
 
+WordPress packages use WordPress.org plugin slugs (for example, `indieweb`).
+The download script fetches their versions, install counts, ratings, support
+activity, and compatibility requirements from the public WordPress.org Plugin
+Information API; no WordPress credentials are needed. Metadata is saved in
+`combined-data.json` and exposed on each plugin's package entry in the project
+page's "All Data" section. Plugin versions also appear in the package list.
+If a plugin request fails, successful results are still written before the
+download command exits with an error.
+
 ```
 export GITHUB_TOKEN="$(gh auth token)"
 npm run validate
