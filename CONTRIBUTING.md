@@ -87,6 +87,8 @@ NPM often has git repository URLs pointing to the actual git+ URL. With a regex 
 
 ## Running the project
 
+Run `npm test` for the unit tests.
+
 ### Download data
 
 To load the source data from APIs, you will need a GitHub auth token.

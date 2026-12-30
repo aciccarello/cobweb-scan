@@ -77,9 +77,37 @@ eleventyComputed:
 		<h2>Packages</h2>
 		<ul>
 			{% for entry in project.packageEntries %}
-				<li class="fa-inline-wrapper">
-					{% ecosystemIcon entry.ecosystem %}
-				<a href="{% ecosystemUrl entry.ecosystem, entry.name %}">{{ entry.name }}</a>{% if entry.version %} ({{ entry.version }}){% endif %}
+				<li>
+					<div class="fa-inline-wrapper">
+						{% ecosystemIcon entry.ecosystem %}
+						<a href="{% ecosystemUrl entry.ecosystem, entry.name %}">{{ entry.name }}</a>{% if entry.version %} ({{ entry.version }}){% endif %}
+					</div>
+				{% if entry.dependencies %}
+					<small>{{ entry.dependencies.direct }} direct, {{ entry.dependencies.indirect }} indirect dependencies{% if entry.dependencies.version != entry.version %} (as of version {{ entry.dependencies.version }}){% endif %}</small>
+					{% if entry.dependencies.vulnerabilities.length %}
+						<div class="terminal-alert terminal-alert-error">
+							<details>
+								<summary>Known vulnerabilities in {{ entry.dependencies.vulnerabilities.length }} resolved package version(s)</summary>
+								<ul>
+									{% for vulnerable in entry.dependencies.vulnerabilities %}
+										<li>
+											{{ vulnerable.name }} {{ vulnerable.version }}
+											({% if vulnerable.relation == "SELF" %}this package{% else %}{{ vulnerable.relation | lower }} dependency{% endif %})
+											<ul>
+												{% for advisory in vulnerable.advisories %}
+													<li>
+														<a href="https://osv.dev/vulnerability/{{ advisory.id }}">{{ advisory.title or advisory.id }}</a>
+														{%- if advisory.cvss3Score %} (CVSS {{ advisory.cvss3Score }}){% endif %}
+													</li>
+												{% endfor %}
+											</ul>
+										</li>
+									{% endfor %}
+								</ul>
+							</details>
+						</div>
+					{% endif %}
+				{% endif %}
 				</li>
 			{% endfor %}
 		</ul>
