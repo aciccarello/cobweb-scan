@@ -145,9 +145,6 @@
     "url": "https://wordpress.org/plugins/microsub/",
     "name": "wordpress-microsub",
     "repo": "https://github.com/indieweb/wordpress-microsub",
-    "packages": {
-      "wordpress": ["microsub"]
-    },
     "categories": ["microsub"]
   },
   {
