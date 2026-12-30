@@ -4,11 +4,18 @@
   data-org="{{ project.githubOrg }}"
   data-language="{{ project.primaryLanguage }}"
   data-ecosystems="{{ project.packageEcosystems | join(',') }}"
+  data-name="{{ project.name | escape }}"
+  data-search="{{ project.name | escape }} {{ project.description | escape }} {{ project.repo | escape }}{% for entry in project.packageEntries %} {{ entry.name | escape }}{% endfor %}"
+  data-stars="{{ project.stars }}"
+  data-activity="{{ project.updatedDate }}"
+  data-release="{{ project.github.latestRelease.publishedAt }}"
+  data-archived="{% if project.isArchived is defined %}{{ project.isArchived }}{% endif %}"
 >
   <header>
     <a href="/projects/{{ project.id }}/">{{ project.name }}</a>
   </header>
   <div>
+    {% if project.isArchived %}<p><strong>Archived</strong></p>{% endif %}
     {% if project.description %}
       <p>{{ project.description }}</p>
     {% else %}

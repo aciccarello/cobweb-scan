@@ -6,10 +6,31 @@ title: Projects
 <h1>Projects</h1>
 
 <p>
-  Showing <span id="project-count">{{ projects.length }}</span> of {{ projects.length }} cataloged projects.
+  <span role="status" aria-live="polite">Showing <span id="project-count">{{ projects.length }}</span> of {{ projects.length }} cataloged projects.</span>
 </p>
 
 <div class="filter-bar">
+  <div class="filter-control">
+    <label for="project-search">Search projects:</label>
+    <input id="project-search" name="q" type="search" placeholder="Name, description, repository, or package">
+  </div>
+  <div class="filter-control">
+    <label for="project-sort">Sort by:</label>
+    <select id="project-sort" name="sort">
+      <option value="">Most stars</option>
+      <option value="name">Name</option>
+      <option value="activity">Recent activity</option>
+      <option value="release">Latest release</option>
+    </select>
+  </div>
+  <div class="filter-control">
+    <label for="archived-filter">Repository status:</label>
+    <select id="archived-filter" name="archived">
+      <option value="">All statuses</option>
+      <option value="active">Not archived</option>
+      <option value="archived">Archived</option>
+    </select>
+  </div>
   <div class="filter-control">
     <label for="category-filter">Category:</label>
     <select id="category-filter" name="category">
@@ -51,6 +72,7 @@ title: Projects
   </div>
 </div>
 
+<p id="project-empty" hidden>No projects match. Try changing your search or filters.</p>
 <div class="project-grid">
   {% for project in projects %}
     {% include "project-card.njk" %}
