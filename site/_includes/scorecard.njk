@@ -1,0 +1,9 @@
+{% if project.scorecard %}
+  <a href="https://scorecard.dev/viewer/?uri={{ project.scorecard.repo.name | urlencode }}">
+    <img src="https://api.scorecard.dev/projects/{{ project.scorecard.repo.name | escape }}/badge" alt="OpenSSF Scorecard: {{ project.scorecard.score }} out of 10">
+  </a>
+  (<a href="https://scorecard.dev/#what-is-openssf-scorecard" target="_blank" rel="noopener noreferrer">learn more</a>)
+{% else %}
+  <p>No OpenSSF Scorecard badge available.</p>
+  <a href="https://github.com/ossf/scorecard-action#installation">Set up Scorecard and publish results to enable a badge</a>.
+{% endif %}

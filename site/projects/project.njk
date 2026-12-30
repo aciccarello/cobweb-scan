@@ -191,10 +191,7 @@ eleventyComputed:
 		{% endif %}
 		<dt>OpenSSF Scorecard</dt>
 		<dd>
-			<a href="https://scorecard.dev/viewer/?uri=github.com/{{ project.github.nameWithOwner }}">
-				<img src="https://api.scorecard.dev/projects/github.com/{{ project.github.nameWithOwner }}/badge" alt="OpenSSF Scorecard">
-			</a>
-			(<a href="https://scorecard.dev/#what-is-openssf-scorecard" target="_blank" rel="noopener noreferrer">learn more</a>)
+			{% include "scorecard.njk" %}
 		</dd>
 	</dl>
 </section>
