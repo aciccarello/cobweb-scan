@@ -134,8 +134,8 @@ symbol {
 }
 
 .filter-bar {
-	display: flex;
-	flex-wrap: wrap;
+	display: grid;
+	grid-template-columns: repeat(auto-fill, minmax(20rem, 1fr));
 	gap: 1rem 1.5rem;
 	margin-bottom: 1.5rem;
 }
@@ -145,6 +145,11 @@ symbol {
 	flex-wrap: wrap;
 	align-items: center;
 	gap: 0.5rem;
+}
+
+.filter-control:first-child {
+	grid-column-start: 1;
+	grid-column-end: -2;
 }
 
 .filter-control select {

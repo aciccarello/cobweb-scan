@@ -89,6 +89,12 @@ NPM often has git repository URLs pointing to the actual git+ URL. With a regex 
 
 Run `npm test` for the unit tests.
 
+The project catalog supports text search, combined category/org/language/ecosystem
+and archived-status filters, and sorting by stars (default), name, activity, or
+latest GitHub release. Search and filter settings are stored in the URL for
+sharing. Projects with unknown archive status only appear under “All statuses”;
+missing dates sort last.
+
 ### Download data
 
 To load the source data from APIs, you will need a GitHub auth token.
