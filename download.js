@@ -2,6 +2,7 @@ import { writeFile } from "node:fs/promises";
 import { getRepos } from "./apis/github.js";
 import { getPackageFindings } from "./apis/deps-dev.js";
 import { getDependencyReports } from "./apis/dependencies.js";
+import { getPluginInformation } from "./apis/wordpress.js";
 import { loadCatalog } from "./scripts/load-catalog.js";
 
 /** @import { Project } from "./scripts/load-catalog.js" */
@@ -49,6 +50,12 @@ const packagesRequestBody = projects.flatMap(({ packages = {} }) => [
   })),
 ]);
 const packageFindingsRequest = getPackageFindings(packagesRequestBody);
+const wordpressSlugs = [...new Set(
+  projects.flatMap(({ packages }) => packages?.wordpress ?? []),
+)];
+const wordpressRequest = Promise.allSettled(
+  wordpressSlugs.map((slug) => getPluginInformation(slug)),
+);
 
 // Get project information based on the GitHub repository URL
 // Mainly useful if they have scorecard results
@@ -101,6 +108,24 @@ const projectsByPackage = new Map(
 // Failures are thrown after writing so partial data can still be rendered
 /** @type {Error[]} */
 const errors = [];
+
+const wordpressResponses = await wordpressRequest;
+wordpressResponses.forEach((response, index) => {
+  const slug = wordpressSlugs[index];
+  if (response.status === "rejected") {
+    console.error(`Failed to fetch WordPress plugin ${slug}`, response.reason);
+    errors.push(new Error(`WordPress plugin ${slug} report failed`, {
+      cause: response.reason,
+    }));
+    return;
+  }
+  for (const project of projects) {
+    if (project.packages?.wordpress?.includes(slug)) {
+      project.wordpress ??= {};
+      project.wordpress[slug] = response.value;
+    }
+  }
+});
 
 /** @type {ReturnType<typeof getRepos> | undefined} */
 let githubReposData = undefined;

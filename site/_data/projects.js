@@ -51,8 +51,11 @@ export default async function () {
           ecosystem,
           name,
           version:
-            findings[`${ecosystem}:${name}`]?.defaultVersion?.versionKey
-              ?.version || undefined,
+            (ecosystem === "wordpress"
+              ? project.wordpress?.[name]?.version
+              : findings[`${ecosystem}:${name}`]?.defaultVersion?.versionKey
+                ?.version) || undefined,
+          wordpress: ecosystem === "wordpress" ? project.wordpress?.[name] : undefined,
           dependencies: project.dependencies?.[`${ecosystem}:${name}`],
         })),
     );
